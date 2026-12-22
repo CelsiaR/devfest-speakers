@@ -106,8 +106,8 @@ function captions(s) {
   // Organisers tagged inside the caption (a speaker who is also an organiser isn't tagged in their own post)
   const self = s.name.toLowerCase().replace(/\s+/g, "");
   const orgs = (C.ORGANIZERS || []).filter(o => !self.startsWith(o.toLowerCase().replace(/\s+/g, "").slice(0, 6))).map(o => "@" + o).join(" ");
-  const thanks = orgs ? `\n\nSpecial thanks to the organisers ${orgs}.` : "";
-  const thanksTa = orgs ? `\n\nஒருங்கிணைப்பாளர்கள் ${orgs} அவர்களுக்கு சிறப்பு நன்றி.` : "";
+  const thanks = orgs ? `\n\n${orgs}` : "";
+  const thanksTa = thanks;
   return [
     { k: "Grateful", text: `It was a privilege to speak${t} at DevFest Madurai 2026.\n\nThank you ${tagLine} for the warm welcome and a wonderfully organised event, and to every attendee for the thoughtful questions and energy.${thanks}\n\n${tags()}` },
     { k: "Short", text: `Madurai was a wonderful host. Glad to have spoken${t} at DevFest Madurai 2026, organised by ${tagLine}.${thanks}\n\n${tags()}` },
