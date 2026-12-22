@@ -68,8 +68,14 @@ def main():
         slug = FOLDER_TO_SLUG.get(name)
         if not slug or slug not in by_slug:
             unmapped.append(name); continue
-        files = sorted([(n, i) for k, n, i in ls(best) if k == "file" and n.lower().endswith(IMG_EXT)])
-        if not files: continue
+        # Drive sometimes returns a partial list: only trust a listing seen twice in a row.
+        files, prev = None, None
+        for _ in range(5):
+            cur = sorted([(n, i) for k, n, i in ls(best) if k == "file" and n.lower().endswith(IMG_EXT)])
+            if cur and cur == prev: files = cur; break
+            prev = cur
+        if not files:
+            print(f"  ? {name}: Drive listing not stable, skipping this run"); continue
         want = [f"photos/drive/{slug}/{i}.jpg" for _, i in files]
         s = by_slug[slug]
         have = [p for p in s["photos"] if p.startswith(f"photos/drive/{slug}/")]
