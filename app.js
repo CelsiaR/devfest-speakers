@@ -367,17 +367,10 @@ function Admin() {
       setData(r); setAuthed(true); try { sessionStorage.setItem("dfm_key", k); } catch {}
     } catch (e) { setErr(e.message || "Couldn't load"); setAuthed(false); }
   }, []);
-  useEffect(() => { document.title = "Admin · DevFest Madurai Speaker Kit"; if (key || DEMO) load(key); }, []);
+  useEffect(() => { document.title = "Admin · DevFest Madurai Speaker Kit"; load(""); }, []);
   useEffect(() => { if (!authed) return; const t = setInterval(() => load(key), 30000); return () => clearInterval(t); }, [authed, key]);
 
-  if (!authed) return html`<div class="wrap"><div class="login card">
-    <img src=${GDG_LOGO} style=${{ height: "34px" }} alt="" />
-    <h2>Organizer dashboard</h2>
-    <p class="hint">Enter the admin passcode.</p>
-    <input type="password" value=${key} onInput=${e => setKey(e.target.value)} onKeyDown=${e => e.key === "Enter" && load(key)} placeholder="Passcode" />
-    <div class="btns" style=${{ justifyContent: "center" }}><button class="btn primary" onClick=${() => load(key)}>Open dashboard</button></div>
-    ${err && html`<p style=${{ color: "var(--red)" }}>${err}</p>`}
-  </div></div>`;
+  if (!authed) return html`<div class="wrap"><div class="login card"><img src=${GDG_LOGO} style=${{ height: "34px" }} alt="" /><h2>Organizer dashboard</h2><p class="hint">${err ? "Couldn't load: " + err : "Loading…"}</p>${err && html`<div class="btns" style=${{ justifyContent: "center" }}><button class="btn primary" onClick=${() => load("")}>Try again</button></div>`}</div></div>`;
 
   const fb = data.feedback || [], ev = data.events || [];
   const stats = Object.fromEntries(SPEAKERS.map(s => [s.id, { views: 0, shares: 0, downloads: 0, first: null, channels: new Set(), fb: [] }]));
