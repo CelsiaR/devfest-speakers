@@ -22,13 +22,13 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } ca
 const sbH = (extra = {}) => ({ apikey: SB.key, ...(SB.key.startsWith("eyJ") ? { Authorization: `Bearer ${SB.key}` } : {}), ...extra });
 const SUPA = {
   async insert(table, obj) {
-    const r = await fetch(`${SB.url}/rest/v1/${table}`, { method: "POST", headers: sbH({ "Content-Type": "application/json", Prefer: "return=minimal" }), body: JSON.stringify(obj), keepalive: table === "events" });
+    const r = await fetch(`${SB.url}/rest/v1/${table}`, { method: "POST", headers: sbH({ "Content-Type": "application/json", Prefer: "return=minimal" }), body: JSON.stringify(obj), keepalive: table === "devfest_events" });
     if (!r.ok) throw new Error(await r.text());
   },
   async upload(blob, name) {
     const ext = (name.split(".").pop() || "webm").toLowerCase();
     const path = `${crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2)}.${ext}`;
-    const r = await fetch(`${SB.url}/storage/v1/object/videos/${path}`, { method: "POST", headers: sbH({ "Content-Type": blob.type || "video/webm", "x-upsert": "false" }), body: blob });
+    const r = await fetch(`${SB.url}/storage/v1/object/devfest-videos/${path}`, { method: "POST", headers: sbH({ "Content-Type": (blob.type || "video/webm").split(";")[0], "x-upsert": "false" }), body: blob });
     if (!r.ok) throw new Error(await r.text());
     return path;
   },
@@ -36,13 +36,13 @@ const SUPA = {
     let videoPath = null;
     if (row.videoBlob) videoPath = await SUPA.upload(row.videoBlob, row.video.name);
     const { speakerId, speakerName, overall, care, again, comment, improve, consent } = row;
-    await SUPA.insert("feedback", { speakerId, speakerName, overall, care, again, comment, improve, consent, videoPath });
+    await SUPA.insert("devfest_feedback", { speakerId, speakerName, overall, care, again, comment, improve, consent, videoPath });
     return { ok: true };
   },
   async list(pass) {
-    const r = await fetch(`${SB.url}/rest/v1/rpc/admin_list`, { method: "POST", headers: sbH({ "Content-Type": "application/json" }), body: JSON.stringify({ p_pass: pass }) });
+    const r = await fetch(`${SB.url}/rest/v1/rpc/devfest_admin_list`, { method: "POST", headers: sbH({ "Content-Type": "application/json" }), body: JSON.stringify({ p_pass: pass }) });
     const d = await r.json();
-    if (d && d.ok) d.feedback = (d.feedback || []).map(f => ({ ...f, videoUrl: f.videoPath ? `${SB.url}/storage/v1/object/public/videos/${f.videoPath}` : "" }));
+    if (d && d.ok) d.feedback = (d.feedback || []).map(f => ({ ...f, videoUrl: f.videoPath ? `${SB.url}/storage/v1/object/public/devfest-videos/${f.videoPath}` : "" }));
     return d;
   }
 };
@@ -64,7 +64,7 @@ const API = {
   },
   track(speakerId, event, extra = {}) {
     const row = { type: "event", speakerId, event, ...extra, ts: new Date().toISOString() };
-    if (SB) return SUPA.insert("events", { speakerId, event, channel: extra.channel || null, count: extra.count || null }).catch(() => {});
+    if (SB) return SUPA.insert("devfest_events", { speakerId, event, channel: extra.channel || null, count: extra.count || null }).catch(() => {});
     if (DEMO) return lsSet(LS, [...lsGet(LS, []), row]);
     fetch(C.API_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(row), keepalive: true }).catch(() => {});
   },

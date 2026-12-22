@@ -1,8 +1,8 @@
 // ---- DevFest Madurai 2026 · Speaker Thank-You Platform config ----
 window.CONFIG = {
   // ---- Supabase (free backend) — see SETUP.md. Paste the two values from Supabase → Project Settings → API.
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_URL: "https://dgnrzjkdasxmtqqpcvce.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_8-chyRanLnaLQDpOO9veqA_aQQebqGM",
 
   // Paste your Google Apps Script Web App URL here (see README → "Connect the backend").
   // Leave empty to run in DEMO mode (responses stay in this browser only).
