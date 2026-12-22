@@ -132,17 +132,16 @@ function SpeakerPage({ s }) {
     show("Caption copied — attach your downloaded photos"); window.open(url, "_blank", "noopener");
   }
   const enc = encodeURIComponent;
-  const days = s.days.map(d => C.DAYS[d]);
 
-  return html`<div class="wrap">
+  return html`<div class="wrap spage">
     ${DEMO && html`<div class="banner">Preview mode — responses are saved in this browser only until the backend URL is added.</div>`}
     <${TopBar} />
     <section class="hero">
-      <div class="tag" style=${{ display: "inline-block" }}>${days.map(d => d.label).join(" + ")}</div>
+      <div class="avatar"><img src=${s.photos[0]} alt=${s.name} /></div>
       <h1>Thank you,<br/><span class="spk">${first(s.name)}!</span></h1>
       <p>Your session made DevFest Madurai 2026 what it was. We picked your best shots and compressed them so they're quick to post — no Drive, no 12 MB downloads.</p>
       ${s.topic && html`<p style=${{ color: "var(--ink)", fontWeight: 600 }}>🎤 ${s.topic}</p>`}
-      <div class="meta">${days.map(d => html`<span key=${d.date}>📅 ${d.date}</span><span key=${d.venue}>📍 ${d.venue}</span>`)}</div>
+      <div class="meta"><span>📅 18 & 19 December 2026</span><span>📍 Madurai</span></div>
     </section>
 
     <section class="card">
@@ -376,10 +375,9 @@ function Admin() {
     ${tab === "speakers" ? html`
       <div class="filters"><input type="text" placeholder="Search speakers…" value=${q} onInput=${e => setQ(e.target.value)} /></div>
       <div class="tablewrap"><table>
-        <thead><tr><th>Speaker</th><th>Day</th><th>Status</th><th>Views</th><th>Shares</th><th>Rating</th><th>Send</th></tr></thead>
+        <thead><tr><th>Speaker</th><th>Status</th><th>Views</th><th>Shares</th><th>Rating</th><th>Send</th></tr></thead>
         <tbody>${list.map(s => { const x = stats[s.id]; const last = x.fb[x.fb.length - 1]; return html`<tr key=${s.id}>
           <td><img class="av" src=${s.photos[0]} alt="" /><b>${s.name}</b><div class="hint" style=${{ marginTop: "2px", marginLeft: "44px" }}>${s.title || "—"}</div></td>
-          <td>${s.days.map(d => "D" + d).join(" + ")}</td>
           <td>${status(x)}${x.first && html`<div class="hint">first opened ${new Date(x.first).toLocaleString()}</div>`}</td>
           <td>${x.views}</td>
           <td>${x.shares + x.downloads}${x.channels.size ? html`<div class="hint">${[...x.channels].join(", ")}</div>` : ""}</td>

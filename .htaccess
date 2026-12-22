@@ -1,0 +1,13 @@
+# Force HTTPS (needed for camera recording + one-tap sharing)
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Cache photos for a week, always re-check code/data
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 7 days"
+</IfModule>
+<FilesMatch "\.(js|css|html)$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>
+Options -Indexes
