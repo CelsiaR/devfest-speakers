@@ -103,11 +103,16 @@ function captions(s) {
   const panel = s.topic === "Panel Discussion";
   const t = s.topic && !panel ? ` on "${s.topic}"` : panel ? " as a panelist" : "";
   const tagLine = "@GDG Madurai @GDG Cloud Madurai";
+  // Organisers tagged inside the caption (a speaker who is also an organiser isn't tagged in their own post)
+  const self = s.name.toLowerCase().replace(/\s+/g, "");
+  const orgs = (C.ORGANIZERS || []).filter(o => !self.startsWith(o.toLowerCase().replace(/\s+/g, "").slice(0, 6))).map(o => "@" + o).join(" ");
+  const thanks = orgs ? `\n\nSpecial thanks to the organisers ${orgs}.` : "";
+  const thanksTa = orgs ? `\n\nஒருங்கிணைப்பாளர்கள் ${orgs} அவர்களுக்கு சிறப்பு நன்றி.` : "";
   return [
-    { k: "Grateful", text: `It was a privilege to speak${t} at DevFest Madurai 2026.\n\nThank you ${tagLine} for the warm welcome and a wonderfully organised event. My sincere thanks to the organisers and volunteers, and to every attendee for the thoughtful questions and energy.\n\n${tags()}` },
-    { k: "Short", text: `Madurai was a wonderful host. Glad to have spoken${t} at DevFest Madurai 2026, organised by ${tagLine}.\n\n${tags()}` },
-    { k: "Community", text: `Sharing knowledge is the best way to learn. I truly enjoyed ${t ? `speaking${t}` : "sharing my experience"} with the developer community at DevFest Madurai 2026.\n\nThank you ${tagLine} for having me, and for building such a vibrant community.\n\n${tags()}` },
-    { k: "தமிழ்", text: `மதுரை DevFest 2026-ல் பேசியது மிகுந்த மகிழ்ச்சி. அன்பான வரவேற்புக்கும் சிறப்பான ஏற்பாட்டிற்கும் ${tagLine} குழுவினருக்கு நன்றி.\n\n${tags()}` }
+    { k: "Grateful", text: `It was a privilege to speak${t} at DevFest Madurai 2026.\n\nThank you ${tagLine} for the warm welcome and a wonderfully organised event, and to every attendee for the thoughtful questions and energy.${thanks}\n\n${tags()}` },
+    { k: "Short", text: `Madurai was a wonderful host. Glad to have spoken${t} at DevFest Madurai 2026, organised by ${tagLine}.${thanks}\n\n${tags()}` },
+    { k: "Community", text: `Sharing knowledge is the best way to learn. I truly enjoyed ${t ? `speaking${t}` : "sharing my experience"} with the developer community at DevFest Madurai 2026.\n\nThank you ${tagLine} for having me, and for building such a vibrant community.${thanks}\n\n${tags()}` },
+    { k: "தமிழ்", text: `மதுரை DevFest 2026-ல் பேசியது மிகுந்த மகிழ்ச்சி. அன்பான வரவேற்புக்கும் சிறப்பான ஏற்பாட்டிற்கும் ${tagLine} குழுவினருக்கு நன்றி.${thanksTa}\n\n${tags()}` }
   ];
 }
 
@@ -128,7 +133,7 @@ const Step = ({ n, color, title, note }) => html`<div class="step"><span class="
 /* ---------------- Speaker page ---------------- */
 function SpeakerPage({ s }) {
   const [toast, show] = useToast();
-  const [sel, setSel] = useState(s.photos.slice(0, 4));
+  const [sel, setSel] = useState(() => { const ev = s.photos.filter(p => !/^photos\/d[12]-/.test(p)); return (ev.length ? ev : s.photos).slice(0, 5); });
   const [zoom, setZoom] = useState(null);
   const caps = useMemo(() => captions(s), [s]);
   const [capIdx, setCapIdx] = useState(0);
@@ -203,8 +208,7 @@ function SpeakerPage({ s }) {
     <section class="card">
       <${Step} n="3" color="var(--red)" title="Write your post" />
       <div class="chips">${caps.map((c, i) => html`<button key=${c.k} class=${"chip" + (i === capIdx ? " on" : "")} onClick=${() => { setCapIdx(i); setCaption(c.text); }}>${c.k}</button>`)}</div>
-      <textarea rows="7" value=${caption} onInput=${e => setCaption(e.target.value)} aria-label="Post caption"></textarea>
-      <div class="hint">On LinkedIn, type <b>@</b> and select <b>GDG Madurai</b> and <b>GDG Cloud Madurai</b> so the tags link to our pages${C.ORGANIZERS && C.ORGANIZERS.length ? html`. You may also tag our organisers: ${C.ORGANIZERS.join(", ")}` : ""}. On Instagram, tag <b>${C.HANDLES.instagram}</b>.</div>
+      <textarea rows="9" value=${caption} onInput=${e => setCaption(e.target.value)} aria-label="Post caption"></textarea>
     </section>
 
     <section class="card">
@@ -245,6 +249,7 @@ function Feedback({ s, show }) {
 
   async function submit() {
     if (!overall) return show("Please select a star rating");
+    if (!comment.trim()) { show("Please share a few words about your experience"); const el = document.getElementById("fb-comment"); if (el) { el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); } return; }
     setBusy(true);
     try {
       const v = video ? { name: video.name, mime: video.blob.type || "video/webm" } : null;
@@ -269,11 +274,11 @@ function Feedback({ s, show }) {
     <${Stars} value=${care} onChange=${setCare} label="Hospitality" />
     <div class="q">Would you speak at a GDG Madurai event again?</div>
     <div class="seg">${["Absolutely", "Maybe", "Not right now"].map(o => html`<button key=${o} class=${"chip" + (again === o ? " on" : "")} onClick=${() => setAgain(o)}>${o}</button>`)}</div>
-    <div class="q">Anything you'd like to tell us? <span class="hint">(optional)</span></div>
-    <textarea rows="3" placeholder="What did you enjoy? A moment that stood out?" value=${comment} onInput=${e => setComment(e.target.value)}></textarea>
-    <div class="q">One thing we could do better <span class="hint">(optional)</span></div>
-    <textarea rows="2" placeholder="Be honest — it helps the next DevFest." value=${improve} onInput=${e => setImprove(e.target.value)}></textarea>
-    <div class="q">Prefer to say it? Record a short video <span class="hint">(optional, up to 60s)</span></div>
+    <div class="q">Tell us about your experience</div>
+    <textarea id="fb-comment" rows="3" placeholder="What did you enjoy? A moment that stood out?" value=${comment} onInput=${e => setComment(e.target.value)}></textarea>
+    <div class="q">One thing we could do better</div>
+    <textarea rows="2" placeholder="Your suggestions help us make the next DevFest better." value=${improve} onInput=${e => setImprove(e.target.value)}></textarea>
+    <div class="q">You can also record a short video message <span class="hint">(up to 60 seconds)</span></div>
     <${Recorder} video=${video} setVideo=${setVideo} show=${show} />
     <label class="check"><input type="checkbox" checked=${consent} onChange=${e => setConsent(e.target.checked)} /> GDG Madurai may share my feedback/video as a testimonial on its social channels.</label>
     <div class="btns"><button class="btn primary" disabled=${busy} onClick=${submit}>${busy ? (video ? "Uploading video…" : "Sending…") : "Send feedback"}</button></div>

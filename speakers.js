@@ -11,10 +11,11 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
-   "photos/event/senthil-kumar/1.jpg",
-   "photos/event/senthil-kumar/2.jpg",
-   "photos/event/senthil-kumar/3.jpg",
-   "photos/event/senthil-kumar/4.jpg",
+   "photos/best/senthil-kumar/1.jpg",
+   "photos/best/senthil-kumar/2.jpg",
+   "photos/best/senthil-kumar/3.jpg",
+   "photos/best/senthil-kumar/4.jpg",
+   "photos/best/senthil-kumar/5.jpg",
    "photos/d1-senthilkumar.jpg",
    "photos/d2-senthil-kumar.jpg"
   ],
@@ -31,10 +32,11 @@ window.SPEAKERS = [
   ],
   "topic": "Beyond Instant Answers: Rethinking How We Teach and Learn with AI",
   "photos": [
-   "photos/event/usha-ramani-v/1.jpg",
-   "photos/event/usha-ramani-v/2.jpg",
-   "photos/event/usha-ramani-v/3.jpg",
-   "photos/event/usha-ramani-v/4.jpg",
+   "photos/best/usha-ramani-v/1.jpg",
+   "photos/best/usha-ramani-v/2.jpg",
+   "photos/best/usha-ramani-v/3.jpg",
+   "photos/best/usha-ramani-v/4.jpg",
+   "photos/best/usha-ramani-v/5.jpg",
    "photos/d2-usha-ramani.jpg",
    "photos/d1-usha-ramani-v.jpg"
   ],
@@ -50,10 +52,11 @@ window.SPEAKERS = [
   ],
   "topic": "Closing the Loop: Turning Agent Observability into Agent Improvement",
   "photos": [
-   "photos/event/venket-raj-s/1.jpg",
-   "photos/event/venket-raj-s/2.jpg",
-   "photos/event/venket-raj-s/3.jpg",
-   "photos/event/venket-raj-s/4.jpg",
+   "photos/best/venket-raj-s/1.jpg",
+   "photos/best/venket-raj-s/2.jpg",
+   "photos/best/venket-raj-s/3.jpg",
+   "photos/best/venket-raj-s/4.jpg",
+   "photos/best/venket-raj-s/5.jpg",
    "photos/d2-venket-raj-s.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/17-hkChKivpFR6U0qGMWehbNYi63w9fs2",
@@ -68,10 +71,11 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
-   "photos/event/sathish/1.jpg",
-   "photos/event/sathish/2.jpg",
-   "photos/event/sathish/3.jpg",
-   "photos/event/sathish/4.jpg",
+   "photos/best/sathish/1.jpg",
+   "photos/best/sathish/2.jpg",
+   "photos/best/sathish/3.jpg",
+   "photos/best/sathish/4.jpg",
+   "photos/best/sathish/5.jpg",
    "photos/d2-sathish.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1Sicqi5EvYeM58EvoUT5EoTLxtaAMHAnQ",
@@ -86,10 +90,11 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
-   "photos/event/sathish-gde/1.jpg",
-   "photos/event/sathish-gde/2.jpg",
-   "photos/event/sathish-gde/3.jpg",
-   "photos/event/sathish-gde/4.jpg",
+   "photos/best/sathish-gde/1.jpg",
+   "photos/best/sathish-gde/2.jpg",
+   "photos/best/sathish-gde/3.jpg",
+   "photos/best/sathish-gde/4.jpg",
+   "photos/best/sathish-gde/5.jpg",
    "photos/d2-sathish-gde.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1b_65ThZwAKbju9PhdCcMzCToJXvK883o",
@@ -122,10 +127,11 @@ window.SPEAKERS = [
   ],
   "topic": "Basics of AI",
   "photos": [
-   "photos/event/stephen-samuel-r/1.jpg",
-   "photos/event/stephen-samuel-r/2.jpg",
-   "photos/event/stephen-samuel-r/3.jpg",
-   "photos/event/stephen-samuel-r/4.jpg",
+   "photos/best/stephen-samuel-r/1.jpg",
+   "photos/best/stephen-samuel-r/2.jpg",
+   "photos/best/stephen-samuel-r/3.jpg",
+   "photos/best/stephen-samuel-r/4.jpg",
+   "photos/best/stephen-samuel-r/5.jpg",
    "photos/d2-stephen.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1bRW59NBcKDTqCXbSuTk9n5tSNyuQK2ZT",
@@ -140,10 +146,10 @@ window.SPEAKERS = [
   ],
   "topic": "Voice AI Agent",
   "photos": [
-   "photos/event/sankara-velu/1.jpg",
-   "photos/event/sankara-velu/2.jpg",
-   "photos/event/sankara-velu/3.jpg",
-   "photos/event/sankara-velu/4.jpg",
+   "photos/best/sankara-velu/1.jpg",
+   "photos/best/sankara-velu/2.jpg",
+   "photos/best/sankara-velu/3.jpg",
+   "photos/best/sankara-velu/4.jpg",
    "photos/d2-sankara-velu.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1aRusArFv3hdGgDkn8FnOfHsSLkhc0z03",
@@ -192,10 +198,11 @@ window.SPEAKERS = [
   ],
   "topic": "Stateless Models, Stateful Systems: Designing Data Layers for Long-Running Agents",
   "photos": [
-   "photos/event/sathyaram-sannasi/1.jpg",
-   "photos/event/sathyaram-sannasi/2.jpg",
-   "photos/event/sathyaram-sannasi/3.jpg",
-   "photos/event/sathyaram-sannasi/4.jpg",
+   "photos/best/sathyaram-sannasi/1.jpg",
+   "photos/best/sathyaram-sannasi/2.jpg",
+   "photos/best/sathyaram-sannasi/3.jpg",
+   "photos/best/sathyaram-sannasi/4.jpg",
+   "photos/best/sathyaram-sannasi/5.jpg",
    "photos/d2-sathyaram-sannasi.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1QSMW1EY0hlmlnMmHheir9bW5FSzKqLLA",
@@ -210,10 +217,11 @@ window.SPEAKERS = [
   ],
   "topic": "Can AI Defend Itself?",
   "photos": [
-   "photos/event/nandakumar-devadoss/1.jpg",
-   "photos/event/nandakumar-devadoss/2.jpg",
-   "photos/event/nandakumar-devadoss/3.jpg",
-   "photos/event/nandakumar-devadoss/4.jpg",
+   "photos/best/nandakumar-devadoss/1.jpg",
+   "photos/best/nandakumar-devadoss/2.jpg",
+   "photos/best/nandakumar-devadoss/3.jpg",
+   "photos/best/nandakumar-devadoss/4.jpg",
+   "photos/best/nandakumar-devadoss/5.jpg",
    "photos/d2-nandakumar.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1rbsjSx2H_rVHy2PhEvD_WWP3jdTZ_yhx",
@@ -228,10 +236,11 @@ window.SPEAKERS = [
   ],
   "topic": "Building memory brain for enterprise coding agents",
   "photos": [
-   "photos/event/mogith-p-n/1.jpg",
-   "photos/event/mogith-p-n/2.jpg",
-   "photos/event/mogith-p-n/3.jpg",
-   "photos/event/mogith-p-n/4.jpg",
+   "photos/best/mogith-p-n/1.jpg",
+   "photos/best/mogith-p-n/2.jpg",
+   "photos/best/mogith-p-n/3.jpg",
+   "photos/best/mogith-p-n/4.jpg",
+   "photos/best/mogith-p-n/5.jpg",
    "photos/d2-mogith-p-n.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1OHTpyDdKDXa6Sc3tAGxHWexN4bXJ9z-e",
@@ -264,10 +273,11 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
-   "photos/event/iswarya-vs/1.jpg",
-   "photos/event/iswarya-vs/2.jpg",
-   "photos/event/iswarya-vs/3.jpg",
-   "photos/event/iswarya-vs/4.jpg",
+   "photos/best/iswarya-vs/1.jpg",
+   "photos/best/iswarya-vs/2.jpg",
+   "photos/best/iswarya-vs/3.jpg",
+   "photos/best/iswarya-vs/4.jpg",
+   "photos/best/iswarya-vs/5.jpg",
    "photos/d1-iswarya-vs.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1A4-rmq-C7g9XDXJRc5gLdsZ-XbYSQtNz",
@@ -282,10 +292,11 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
-   "photos/event/rethiyayini-murugesan/1.jpg",
-   "photos/event/rethiyayini-murugesan/2.jpg",
-   "photos/event/rethiyayini-murugesan/3.jpg",
-   "photos/event/rethiyayini-murugesan/4.jpg",
+   "photos/best/rethiyayini-murugesan/1.jpg",
+   "photos/best/rethiyayini-murugesan/2.jpg",
+   "photos/best/rethiyayini-murugesan/3.jpg",
+   "photos/best/rethiyayini-murugesan/4.jpg",
+   "photos/best/rethiyayini-murugesan/5.jpg",
    "photos/d1-rethiyayini-murugesan.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1PNFbI87T46zXQ6I9O5Aqn2l0H34y_22D",
@@ -300,10 +311,11 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
-   "photos/event/arunachalam-n/1.jpg",
-   "photos/event/arunachalam-n/2.jpg",
-   "photos/event/arunachalam-n/3.jpg",
-   "photos/event/arunachalam-n/4.jpg",
+   "photos/best/arunachalam-n/1.jpg",
+   "photos/best/arunachalam-n/2.jpg",
+   "photos/best/arunachalam-n/3.jpg",
+   "photos/best/arunachalam-n/4.jpg",
+   "photos/best/arunachalam-n/5.jpg",
    "photos/d1-arunachalam-n.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1YCZbngy2J8VkMUePKDSt3w_s_hIdaWGR",
@@ -318,10 +330,11 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
-   "photos/event/prashanth-subrahmanyam/1.jpg",
-   "photos/event/prashanth-subrahmanyam/2.jpg",
-   "photos/event/prashanth-subrahmanyam/3.jpg",
-   "photos/event/prashanth-subrahmanyam/4.jpg",
+   "photos/best/prashanth-subrahmanyam/1.jpg",
+   "photos/best/prashanth-subrahmanyam/2.jpg",
+   "photos/best/prashanth-subrahmanyam/3.jpg",
+   "photos/best/prashanth-subrahmanyam/4.jpg",
+   "photos/best/prashanth-subrahmanyam/5.jpg",
    "photos/d1-prashanth-subrahmanyam.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1yNN-SXvMVZr8s4oiwT-4cMzVlzWZrctK",
@@ -336,10 +349,11 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
-   "photos/event/pankaj-parkar/1.jpg",
-   "photos/event/pankaj-parkar/2.jpg",
-   "photos/event/pankaj-parkar/3.jpg",
-   "photos/event/pankaj-parkar/4.jpg",
+   "photos/best/pankaj-parkar/1.jpg",
+   "photos/best/pankaj-parkar/2.jpg",
+   "photos/best/pankaj-parkar/3.jpg",
+   "photos/best/pankaj-parkar/4.jpg",
+   "photos/best/pankaj-parkar/5.jpg",
    "photos/d1-pankaj-parkar.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1gki2mOemKa5sbDGg97GC4b_U73cB1tBj",
@@ -371,10 +385,11 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
-   "photos/event/gayathri-s-e/1.jpg",
-   "photos/event/gayathri-s-e/2.jpg",
-   "photos/event/gayathri-s-e/3.jpg",
-   "photos/event/gayathri-s-e/4.jpg",
+   "photos/best/gayathri-s-e/1.jpg",
+   "photos/best/gayathri-s-e/2.jpg",
+   "photos/best/gayathri-s-e/3.jpg",
+   "photos/best/gayathri-s-e/4.jpg",
+   "photos/best/gayathri-s-e/5.jpg",
    "photos/d1-gayathri-s-e.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/16-XNUtdJNamDAKkmdY3EaM7Bxm2U5qJG",
@@ -389,10 +404,11 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
-   "photos/event/kameshwari-ka/1.jpg",
-   "photos/event/kameshwari-ka/2.jpg",
-   "photos/event/kameshwari-ka/3.jpg",
-   "photos/event/kameshwari-ka/4.jpg",
+   "photos/best/kameshwari-ka/1.jpg",
+   "photos/best/kameshwari-ka/2.jpg",
+   "photos/best/kameshwari-ka/3.jpg",
+   "photos/best/kameshwari-ka/4.jpg",
+   "photos/best/kameshwari-ka/5.jpg",
    "photos/d1-kameshwari-ka.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1_lKFmJM1D9B6EmB7AbTu1rHgSHfU7mA5",
@@ -407,10 +423,11 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
-   "photos/event/sindhu-manivannan/1.jpg",
-   "photos/event/sindhu-manivannan/2.jpg",
-   "photos/event/sindhu-manivannan/3.jpg",
-   "photos/event/sindhu-manivannan/4.jpg",
+   "photos/best/sindhu-manivannan/1.jpg",
+   "photos/best/sindhu-manivannan/2.jpg",
+   "photos/best/sindhu-manivannan/3.jpg",
+   "photos/best/sindhu-manivannan/4.jpg",
+   "photos/best/sindhu-manivannan/5.jpg",
    "photos/d1-sindhu-manivannan.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1l01oq1Kr36StZC-MdNBIpQf1Q3nBuCJM",
@@ -425,13 +442,14 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
-   "photos/event/varun-poladiya/1.jpg",
-   "photos/event/varun-poladiya/2.jpg",
-   "photos/event/varun-poladiya/3.jpg",
-   "photos/event/varun-poladiya/4.jpg"
+   "photos/best/varun-poladiya/1.jpg",
+   "photos/best/varun-poladiya/2.jpg",
+   "photos/best/varun-poladiya/3.jpg",
+   "photos/best/varun-poladiya/4.jpg",
+   "photos/best/varun-poladiya/5.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1LaB9pu4stsWYc50rcLN0pyeSaLcvYdOt",
-  "headshot": "photos/event/varun-poladiya/1.jpg"
+  "headshot": "photos/best/varun-poladiya/1.jpg"
  },
  {
   "id": "prasanna-kannan-3508",
@@ -442,10 +460,11 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
-   "photos/event/prasanna-kannan/1.jpg",
-   "photos/event/prasanna-kannan/2.jpg",
-   "photos/event/prasanna-kannan/3.jpg",
-   "photos/event/prasanna-kannan/4.jpg"
+   "photos/best/prasanna-kannan/1.jpg",
+   "photos/best/prasanna-kannan/2.jpg",
+   "photos/best/prasanna-kannan/3.jpg",
+   "photos/best/prasanna-kannan/4.jpg",
+   "photos/best/prasanna-kannan/5.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1bsrdP2UjzDwtpyBinylXmJB65cvfYRhk",
   "headshot": "photos/heads/prasanna-kannan.jpg"

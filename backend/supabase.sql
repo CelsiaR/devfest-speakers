@@ -34,7 +34,7 @@ alter table public.devfest_admin enable row level security;   -- no policies = f
 drop policy if exists "devfest speakers add feedback" on public.devfest_feedback;
 create policy "devfest speakers add feedback" on public.devfest_feedback for insert to anon
   with check (char_length("speakerId") < 80 and overall between 1 and 5
-              and coalesce(char_length(comment),0) < 4000 and coalesce(char_length(improve),0) < 4000);
+              and char_length(trim(coalesce(comment,''))) between 1 and 3999 and coalesce(char_length(improve),0) < 4000);
 drop policy if exists "devfest speakers add events" on public.devfest_events;
 create policy "devfest speakers add events" on public.devfest_events for insert to anon
   with check (char_length("speakerId") < 80 and char_length(coalesce(event,'')) < 30);
