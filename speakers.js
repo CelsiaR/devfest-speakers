@@ -445,7 +445,7 @@ window.SPEAKERS = [
    "photos/event/prasanna-kannan/4.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1bsrdP2UjzDwtpyBinylXmJB65cvfYRhk",
-  "headshot": "photos/event/prasanna-kannan/1.jpg"
+  "headshot": "photos/heads/prasanna-kannan.jpg"
  },
  {
   "id": "chiranjeevi-fab7",
