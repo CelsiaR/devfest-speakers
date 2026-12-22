@@ -123,3 +123,4 @@ td:first-child .hint{margin-left:44px}
   .star{font-size:40px}
   .spage .stars{gap:10px}
 }
+html,body{min-height:100%}body{min-height:100vh;background-attachment:fixed}

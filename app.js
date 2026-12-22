@@ -443,7 +443,7 @@ function Admin() {
 
 /* ---------------- Landing / router ---------------- */
 function Landing() {
-  return html`<div class="wrap"><${TopBar} />
+  return html`<div class="wrap spage"><${TopBar} />
     <section class="hero"><h1>Thank you,<br/><span class="spk">Speakers.</span></h1>
     <p>This is the DevFest Madurai 2026 speaker kit. Please open the personal link the GDG Madurai team sent you to get your photos and share your feedback.</p></section>
     <div class="foot"><a href=${C.SITE}>devfest.hoston.app</a></div></div>`;
