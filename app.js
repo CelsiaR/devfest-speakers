@@ -287,7 +287,10 @@ function Recorder({ video, setVideo, show }) {
   const MAX = 60;
   const supported = !!(navigator.mediaDevices && window.MediaRecorder);
 
-  const stopStream = () => { streamRef.current && streamRef.current.getTracks().forEach(t => t.stop()); streamRef.current = null; };
+  const stopStream = () => {
+    streamRef.current && streamRef.current.getTracks().forEach(t => t.stop()); streamRef.current = null;
+    if (liveRef.current) liveRef.current.srcObject = null; // detach dead camera stream so it can't cover the playback
+  };
   useEffect(() => () => { stopStream(); clearInterval(timer.current); }, []);
 
   async function openCam() {
@@ -298,7 +301,9 @@ function Recorder({ video, setVideo, show }) {
     } catch { show("Camera blocked — you can upload a video instead"); }
   }
   function start() {
-    const types = ["video/mp4", "video/webm;codecs=vp8,opus", "video/webm"];
+    // Safari/iPhone records MP4; Chrome/Android records WebM (its MP4 output can play back black on some phones).
+    const isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+    const types = isSafari ? ["video/mp4", "video/webm"] : ["video/webm;codecs=vp8,opus", "video/webm", "video/mp4"];
     const mimeType = types.find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
     const rec = new MediaRecorder(streamRef.current, { ...(mimeType && { mimeType }), videoBitsPerSecond: 900000 });
     chunks.current = [];
@@ -320,9 +325,9 @@ function Recorder({ video, setVideo, show }) {
     setVideo({ blob: f, url: URL.createObjectURL(f), name: f.name });
   }
 
-  if (video) return html`<div class="rec"><video src=${video.url} controls playsinline></video>
+  if (video) return html`<div class="rec"><video key=${"play-" + video.url} src=${video.url + "#t=0.1"} controls playsinline preload="metadata"></video>
     <div class="btns" style=${{ marginTop: 0 }}><button class="btn ghost" onClick=${() => setVideo(null)}>Remove / retake</button><span class="hint">${(video.blob.size / 1048576).toFixed(1)} MB</span></div></div>`;
-  if (state !== "idle") return html`<div class="rec"><video ref=${liveRef} muted playsinline autoplay></video>
+  if (state !== "idle") return html`<div class="rec"><video key="live-camera" ref=${liveRef} muted playsinline autoplay style=${{ transform: "scaleX(-1)" }}></video>
     <div class="btns" style=${{ marginTop: 0 }}>
       ${state === "live" ? html`<button class="btn" style=${{ background: "var(--red)" }} onClick=${start}>Start recording</button><button class="btn ghost" onClick=${() => { stopStream(); setState("idle"); }}>Cancel</button>`
         : html`<button class="btn" onClick=${stop}><span class="recdot"></span> Stop · ${secs}s / ${MAX}s</button>`}
