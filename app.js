@@ -6,7 +6,8 @@
 const { useState, useEffect, useRef, useMemo, useCallback } = React;
 const html = htm.bind(React.createElement);
 const C = window.CONFIG, SPEAKERS = window.SPEAKERS || [];
-const DEMO = !C.API_URL;
+const SB = C.SUPABASE_URL && C.SUPABASE_ANON_KEY ? { url: C.SUPABASE_URL.replace(/\/$/, ""), key: C.SUPABASE_ANON_KEY } : null;
+const DEMO = !SB && !C.API_URL;
 const byId = Object.fromEntries(SPEAKERS.map(s => [s.id, s]));
 const first = n => n.split(" ")[0];
 const GDG_LOGO = "https://devfest.hoston.app/images/GDG_Logo.png";
@@ -16,9 +17,42 @@ const LS = "dfm2026_demo_rows";
 const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
+/* Supabase (free): REST insert-only for speakers, passcode-protected RPC for admin */
+// Works with both legacy "anon" JWT keys and new "sb_publishable_…" keys (which must not be sent as Bearer).
+const sbH = (extra = {}) => ({ apikey: SB.key, ...(SB.key.startsWith("eyJ") ? { Authorization: `Bearer ${SB.key}` } : {}), ...extra });
+const SUPA = {
+  async insert(table, obj) {
+    const r = await fetch(`${SB.url}/rest/v1/${table}`, { method: "POST", headers: sbH({ "Content-Type": "application/json", Prefer: "return=minimal" }), body: JSON.stringify(obj), keepalive: table === "events" });
+    if (!r.ok) throw new Error(await r.text());
+  },
+  async upload(blob, name) {
+    const ext = (name.split(".").pop() || "webm").toLowerCase();
+    const path = `${crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2)}.${ext}`;
+    const r = await fetch(`${SB.url}/storage/v1/object/videos/${path}`, { method: "POST", headers: sbH({ "Content-Type": blob.type || "video/webm", "x-upsert": "false" }), body: blob });
+    if (!r.ok) throw new Error(await r.text());
+    return path;
+  },
+  async send(row) {
+    let videoPath = null;
+    if (row.videoBlob) videoPath = await SUPA.upload(row.videoBlob, row.video.name);
+    const { speakerId, speakerName, overall, care, again, comment, improve, consent } = row;
+    await SUPA.insert("feedback", { speakerId, speakerName, overall, care, again, comment, improve, consent, videoPath });
+    return { ok: true };
+  },
+  async list(pass) {
+    const r = await fetch(`${SB.url}/rest/v1/rpc/admin_list`, { method: "POST", headers: sbH({ "Content-Type": "application/json" }), body: JSON.stringify({ p_pass: pass }) });
+    const d = await r.json();
+    if (d && d.ok) d.feedback = (d.feedback || []).map(f => ({ ...f, videoUrl: f.videoPath ? `${SB.url}/storage/v1/object/public/videos/${f.videoPath}` : "" }));
+    return d;
+  }
+};
+
 const API = {
   async send(row) {
     row = { ...row, ts: new Date().toISOString() };
+    if (SB) return SUPA.send(row);
+    if (row.videoBlob) { row.video.data = await blobToB64(row.videoBlob); }
+    delete row.videoBlob;
     if (DEMO) {
       const r = { ...row }; if (r.video) r.video = { name: r.video.name, demo: true };
       lsSet(LS, [...lsGet(LS, []), r]);
@@ -30,10 +64,12 @@ const API = {
   },
   track(speakerId, event, extra = {}) {
     const row = { type: "event", speakerId, event, ...extra, ts: new Date().toISOString() };
+    if (SB) return SUPA.insert("events", { speakerId, event, channel: extra.channel || null, count: extra.count || null }).catch(() => {});
     if (DEMO) return lsSet(LS, [...lsGet(LS, []), row]);
     fetch(C.API_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(row), keepalive: true }).catch(() => {});
   },
   async list(key) {
+    if (SB) return SUPA.list(key);
     if (DEMO) {
       const rows = lsGet(LS, []);
       return { ok: true, feedback: rows.filter(r => r.type === "feedback"), events: rows.filter(r => r.type === "event") };
@@ -159,15 +195,17 @@ function SpeakerPage({ s }) {
       </div>
     </section>
 
+    <${Feedback} s=${s} show=${show} />
+
     <section class="card">
-      <${Step} n="2" color="var(--red)" title="Write your post" />
+      <${Step} n="3" color="var(--red)" title="Write your post" />
       <div class="chips">${caps.map((c, i) => html`<button key=${c.k} class=${"chip" + (i === capIdx ? " on" : "")} onClick=${() => { setCapIdx(i); setCaption(c.text); }}>${c.k}</button>`)}</div>
       <textarea rows="7" value=${caption} onInput=${e => setCaption(e.target.value)} aria-label="Post caption"></textarea>
       <div class="hint">Tag us: LinkedIn <b>${C.HANDLES.linkedin}</b> · X/Instagram <b>${C.HANDLES.x}</b></div>
     </section>
 
     <section class="card">
-      <${Step} n="3" color="var(--yellow)" title="Share it" />
+      <${Step} n="4" color="var(--yellow)" title="Share it" />
       <div class="btns">
         <button class="btn primary" onClick=${shareNative}>📤 Share ${sel.length || ""} photo${sel.length === 1 ? "" : "s"} + caption</button>
       </div>
@@ -179,8 +217,6 @@ function SpeakerPage({ s }) {
       </div>
       <div class="hint">On your phone, <b>Share</b> opens WhatsApp Status, Instagram, LinkedIn and more with your photos attached. The caption is copied too — just paste.</div>
     </section>
-
-    <${Feedback} s=${s} show=${show} />
 
     <div class="foot">
       Made with ♥ by ${C.ORG}<br/>
@@ -208,9 +244,8 @@ function Feedback({ s, show }) {
     if (!overall) return show("Tap a star rating first ⭐");
     setBusy(true);
     try {
-      let v = null;
-      if (video) v = { name: video.name, mime: video.blob.type || "video/webm", data: await blobToB64(video.blob) };
-      const r = await API.send({ type: "feedback", speakerId: s.id, speakerName: s.name, overall, care, again, comment, improve, consent, video: v });
+      const v = video ? { name: video.name, mime: video.blob.type || "video/webm" } : null;
+      const r = await API.send({ type: "feedback", speakerId: s.id, speakerName: s.name, overall, care, again, comment, improve, consent, video: v, videoBlob: video ? video.blob : null });
       if (!r || r.ok === false) throw new Error(r && r.error || "Failed");
       lsSet(doneKey, true); setDone(true);
     } catch (e) { show("Couldn't send — please try again"); console.error(e); }
@@ -224,7 +259,7 @@ function Feedback({ s, show }) {
   </section>`;
 
   return html`<section class="card">
-    <${Step} n="4" color="var(--green)" title="How was it for you?" note="~30 sec" />
+    <${Step} n="2" color="var(--green)" title="How was it for you?" note="~30 sec" />
     <div class="q">Your overall experience as a speaker</div>
     <${Stars} value=${overall} onChange=${setOverall} label="Overall experience" />
     <div class="q">How well were you looked after? (coordination, hospitality, AV)</div>

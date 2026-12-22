@@ -10,10 +10,12 @@ Each speaker gets a personal link that opens their best photos, already compress
 |---|---|---|
 | Frontend | React 18 + htm, loaded from a CDN (no build step) | Runs directly on GitHub Pages. You edit plain files with nothing to compile. |
 | Hosting | GitHub Pages | Free, with HTTPS. Every push goes live. |
-| Backend | Google Apps Script + Google Sheet | Free. Responses land in a Sheet the team already knows how to use, and videos are saved to your Drive. |
+| Backend | **Supabase** (free), with Google Apps Script as an alternative | A database for feedback plus file storage for videos. A passcode-protected function feeds the dashboard. |
 | Images | macOS `sips` (`tools/compress.sh`) | Shrinks 10–14 MB photos to about 300–800 KB each. |
 
-## Connect the backend (≈3 min)
+**👉 New here? Follow [SETUP.md](SETUP.md). It's a click-by-click guide for non-developers.**
+
+## Alternative backend: Google Apps Script (≈3 min)
 1. Create a Google Sheet called "DevFest Speaker Feedback". Go to **Extensions → Apps Script**, then paste in [`backend/Code.gs`](backend/Code.gs).
 2. Change `ADMIN_KEY` to your own passcode. Run the `setup` function once and approve the permissions it asks for.
 3. Go to **Deploy → New deployment → Web app**. Set *Execute as*: **Me** and *Who has access*: **Anyone**, then click **Deploy**.
