@@ -39,6 +39,10 @@ const SUPA = {
     await SUPA.insert("devfest_feedback", { speakerId, speakerName, overall, care, again, comment, improve, consent, videoPath });
     return { ok: true };
   },
+  async del(pass, id) {
+    const r = await fetch(`${SB.url}/rest/v1/rpc/devfest_admin_delete`, { method: "POST", headers: sbH({ "Content-Type": "application/json" }), body: JSON.stringify({ p_pass: pass, p_id: id }) });
+    return r.json();
+  },
   async list(pass) {
     const r = await fetch(`${SB.url}/rest/v1/rpc/devfest_admin_list`, { method: "POST", headers: sbH({ "Content-Type": "application/json" }), body: JSON.stringify({ p_pass: pass }) });
     const d = await r.json();
@@ -395,6 +399,11 @@ function Admin() {
   const msg = s => `Respected Sir/Ma'am,\n\nGreetings from GDG Madurai & GDG Cloud Madurai!\n\nThank you for being a speaker at DevFest Madurai 2026${s.topic === "Panel Discussion" ? " and for being a part of the panel discussion" : s.topic ? ` and for your insightful session on "${s.topic}"` : ""}. Your session added great value to our community, and we sincerely appreciate your time and contribution.\n\nWe have selected your best photographs from the event. You may view, download and share them using your personal link below:\n${speakerLink(s.id)}\n\nOn the same page, we kindly request you to share your feedback about your experience as a speaker. It takes less than a minute, and your inputs will help us make our future events even better.\n\nWe would also be grateful if you could share your photos on LinkedIn or Instagram and tag GDG Madurai.\n\nWarm regards,\nTeam GDG Madurai & GDG Cloud Madurai`;
   const list = SPEAKERS.filter(s => (s.name + s.title).toLowerCase().includes(q.toLowerCase()));
 
+  async function removeFb(f) {
+    if (!confirm(`Delete this response from ${f.speakerName || "speaker"}? This cannot be undone.`)) return;
+    try { const r = await SUPA.del(key, f.id); if (!r.ok) throw new Error(r.error); show("Response deleted"); load(key); }
+    catch (e) { show("Couldn't delete: " + (e.message || e)); }
+  }
   function exportCsv() {
     const head = ["speaker", "title", "days", "link", "views", "shares", "downloads", "first_opened", "overall", "care", "speak_again", "comment", "improve", "testimonial_ok", "video", "submitted_at"];
     const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -445,7 +454,7 @@ function Admin() {
             ${f.care ? html`<span class="hint">hospitality ${f.care}/5</span>` : ""}
             ${f.again && html`<span class=${"pill " + (f.again === "Absolutely" ? "p-ok" : "p-mid")}>Again: ${f.again}</span>`}
             ${String(f.consent) === "true" && html`<span class="pill p-ok">Testimonial OK</span>`}
-            <span class="hint" style=${{ marginLeft: "auto" }}>${new Date(f.ts).toLocaleString()}</span></div>
+            <span class="hint" style=${{ marginLeft: "auto" }}>${new Date(f.ts).toLocaleString()}</span>${SB && f.id ? html`<button class="mini del" onClick=${() => removeFb(f)}>Delete</button>` : ""}</div>
           ${f.comment && html`<q>${f.comment}</q>`}
           ${f.improve && html`<div class="hint" style=${{ marginTop: "8px", fontSize: "14px" }}><b>Improve:</b> ${f.improve}</div>`}
           ${f.videoUrl ? html`<div class="btns"><a class="btn ghost" href=${f.videoUrl} target="_blank" rel="noopener">▶ Watch video</a></div>` : f.video && f.video.demo ? html`<div class="hint">🎥 Video attached (demo — not uploaded)</div>` : ""}
