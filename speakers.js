@@ -357,7 +357,6 @@ window.SPEAKERS = [
    "photos/event/dhilip/1.jpg",
    "photos/event/dhilip/2.jpg",
    "photos/event/dhilip/3.jpg",
-   "photos/event/dhilip/4.jpg",
    "photos/d1-dhilip.jpg"
   ],
   "album": "",
