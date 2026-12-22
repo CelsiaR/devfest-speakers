@@ -172,7 +172,7 @@ window.SPEAKERS = [
  {
   "id": "saran-alagarswamy-3b87",
   "name": "Saran Alagarswamy",
-  "title": "Director - Auroversity Technologies",
+  "title": "Founder & Managing Director, Auroversity Technologies",
   "days": [
    1,
    2
@@ -247,24 +247,6 @@ window.SPEAKERS = [
   "headshot": "photos/heads/mogith-p-n.jpg"
  },
  {
-  "id": "sakthi-a929",
-  "name": "Sakthi",
-  "title": "StartupTN",
-  "days": [
-   2
-  ],
-  "topic": "Panel Discussion",
-  "photos": [
-   "photos/event/panel-d2/1.jpg",
-   "photos/event/panel-d2/2.jpg",
-   "photos/event/panel-d2/3.jpg",
-   "photos/event/panel-d2/4.jpg",
-   "photos/d2-sakthi.jpg"
-  ],
-  "album": "https://drive.google.com/drive/folders/1cddJuUzmE0h2Y4Zj_xBMSjWvHXRrst30",
-  "headshot": "photos/heads/sakthi.jpg"
- },
- {
   "id": "iswarya-vs-ab88",
   "name": "Iswarya VS",
   "title": "",
@@ -286,11 +268,11 @@ window.SPEAKERS = [
  {
   "id": "rethiyayini-murugesan-1ab6",
   "name": "Rethiyayini Murugesan",
-  "title": "",
+  "title": "Google Student Ambassador",
   "days": [
    1
   ],
-  "topic": null,
+  "topic": "From Prompts to Prototypes",
   "photos": [
    "photos/best/rethiyayini-murugesan/1.jpg",
    "photos/best/rethiyayini-murugesan/2.jpg",
@@ -309,7 +291,7 @@ window.SPEAKERS = [
   "days": [
    1
   ],
-  "topic": null,
+  "topic": "Design Thinking - Real World Case Studies",
   "photos": [
    "photos/best/arunachalam-n/1.jpg",
    "photos/best/arunachalam-n/2.jpg",
@@ -324,7 +306,7 @@ window.SPEAKERS = [
  {
   "id": "prashanth-subrahmanyam-3b61",
   "name": "Prashanth Subrahmanyam",
-  "title": "",
+  "title": "Developer Advocate, Google",
   "days": [
    1
   ],
@@ -343,11 +325,11 @@ window.SPEAKERS = [
  {
   "id": "pankaj-parkar-6687",
   "name": "Pankaj Parkar",
-  "title": "",
+  "title": "Google Developer Expert (Angular)",
   "days": [
    1
   ],
-  "topic": null,
+  "topic": "Making Websites AI-Ready with WebMCP",
   "photos": [
    "photos/best/pankaj-parkar/1.jpg",
    "photos/best/pankaj-parkar/2.jpg",
@@ -419,15 +401,21 @@ window.SPEAKERS = [
   "name": "Sindhu Manivannan",
   "title": "",
   "days": [
-   1
+   1,
+   2
   ],
-  "topic": null,
+  "topic": "What's Next in AI?",
   "photos": [
    "photos/best/sindhu-manivannan/1.jpg",
    "photos/best/sindhu-manivannan/2.jpg",
    "photos/best/sindhu-manivannan/3.jpg",
    "photos/best/sindhu-manivannan/4.jpg",
    "photos/best/sindhu-manivannan/5.jpg",
+   "photos/best/sindhu-manivannan/6.jpg",
+   "photos/best/sindhu-manivannan/7.jpg",
+   "photos/best/sindhu-manivannan/8.jpg",
+   "photos/best/sindhu-manivannan/9.jpg",
+   "photos/best/sindhu-manivannan/10.jpg",
    "photos/d1-sindhu-manivannan.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1l01oq1Kr36StZC-MdNBIpQf1Q3nBuCJM",
@@ -436,7 +424,7 @@ window.SPEAKERS = [
  {
   "id": "varun-poladiya-c306",
   "name": "Varun Poladiya",
-  "title": "",
+  "title": "Head of Marketing, navan.ai",
   "days": [
    2
   ],

@@ -182,6 +182,7 @@ function SpeakerPage({ s }) {
     <section class="hero">
       <div class="avatar"><img src=${s.headshot || s.photos[0]} alt=${s.name} /></div>
       <h1>Thank you,<br/><span class="spk">${first(s.name)}!</span></h1>
+      ${s.title && html`<p class="role">${s.title}</p>`}
       <p class="lead">Madurai was so happy to have you.</p>
       <p>Thank you for sharing your knowledge and time with our community at DevFest Madurai 2026. Here are some of our favourite moments from your session.</p>
       ${s.topic && html`<p class="topic">${s.topic === "Panel Discussion" ? "Panel Discussion" : `“${s.topic}”`}</p>`}

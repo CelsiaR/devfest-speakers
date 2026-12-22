@@ -135,3 +135,4 @@ html,body{min-height:100%}body{min-height:100vh;background-attachment:fixed}
 .spage .meta span{font-family:Outfit,system-ui,sans-serif;font-size:14px}
 .login img{height:40px!important;margin:0 auto}
 .brand img{height:52px}
+.spage .hero .role{font-size:15px;color:var(--ink2);margin:-2px auto 10px;font-weight:500}
