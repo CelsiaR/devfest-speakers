@@ -86,3 +86,8 @@ td .av{width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:
 .tabs{display:flex;gap:6px;margin-top:20px}
 .login{max-width:380px;margin:12vh auto;text-align:center}
 @media (max-width:520px){.btn{flex:1 1 auto;justify-content:center}.star{font-size:34px}}
+html,body{overflow-x:hidden}
+.card,.hero,.wrap>*{min-width:0}
+td:first-child{min-width:230px}
+td:first-child .hint{margin-left:44px}
+.meta span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
