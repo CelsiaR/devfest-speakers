@@ -378,7 +378,7 @@ function Admin() {
   const videos = fb.filter(f => f.videoUrl || (f.video && f.video.name)).length;
 
   const status = st => st.fb.length ? html`<span class="pill p-ok">Feedback ✓</span>` : st.shares || st.downloads ? html`<span class="pill p-mid">Shared</span>` : st.views ? html`<span class="pill p-mid">Opened</span>` : html`<span class="pill p-no">Not opened</span>`;
-  const msg = s => `Hi ${first(s.name)}, thank you so much for speaking at DevFest Madurai 2026! 🙏\n\nWe've picked your best photos and made them quick to post — choose, add a caption, and share in one tap:\n${speakerLink(s.id)}\n\nThere's also a 30-second feedback section on the same page — we'd love to hear from you.\n\n— Team GDG Madurai & GDG Cloud Madurai`;
+  const msg = s => `Respected Sir/Ma'am,\n\nGreetings from GDG Madurai & GDG Cloud Madurai!\n\nThank you for being a speaker at DevFest Madurai 2026. Your session added great value to our community, and we sincerely appreciate your time and contribution.\n\nWe have selected your best photographs from the event. You may view, download and share them using your personal link below:\n${speakerLink(s.id)}\n\nOn the same page, we kindly request you to share your feedback about your experience as a speaker. It takes less than a minute, and your inputs will help us make our future events even better.\n\nWe would also be grateful if you could share your photos on LinkedIn or Instagram and tag GDG Madurai.\n\nWarm regards,\nTeam GDG Madurai & GDG Cloud Madurai`;
   const list = SPEAKERS.filter(s => (s.name + s.title).toLowerCase().includes(q.toLowerCase()));
 
   function exportCsv() {
