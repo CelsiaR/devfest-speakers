@@ -11,10 +11,14 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
+   "photos/event/senthil-kumar/1.jpg",
+   "photos/event/senthil-kumar/2.jpg",
+   "photos/event/senthil-kumar/3.jpg",
+   "photos/event/senthil-kumar/4.jpg",
    "photos/d1-senthilkumar.jpg",
    "photos/d2-senthil-kumar.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1DatuBNffba09DbolYHdoV1N9zGUjtZU_"
  },
  {
   "id": "usha-ramani-v-0683",
@@ -26,10 +30,14 @@ window.SPEAKERS = [
   ],
   "topic": "Beyond Instant Answers: Rethinking How We Teach and Learn with AI",
   "photos": [
+   "photos/event/usha-ramani-v/1.jpg",
+   "photos/event/usha-ramani-v/2.jpg",
+   "photos/event/usha-ramani-v/3.jpg",
+   "photos/event/usha-ramani-v/4.jpg",
    "photos/d2-usha-ramani.jpg",
    "photos/d1-usha-ramani-v.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1sTtY03W4jCa9j0S-3q87B4pXCiZr1W40"
  },
  {
   "id": "venket-raj-s-e64f",
@@ -40,9 +48,13 @@ window.SPEAKERS = [
   ],
   "topic": "Closing the Loop: Turning Agent Observability into Agent Improvement",
   "photos": [
+   "photos/event/venket-raj-s/1.jpg",
+   "photos/event/venket-raj-s/2.jpg",
+   "photos/event/venket-raj-s/3.jpg",
+   "photos/event/venket-raj-s/4.jpg",
    "photos/d2-venket-raj-s.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/17-hkChKivpFR6U0qGMWehbNYi63w9fs2"
  },
  {
   "id": "sathish-3d5f",
@@ -53,9 +65,13 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
+   "photos/event/sathish/1.jpg",
+   "photos/event/sathish/2.jpg",
+   "photos/event/sathish/3.jpg",
+   "photos/event/sathish/4.jpg",
    "photos/d2-sathish.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1Sicqi5EvYeM58EvoUT5EoTLxtaAMHAnQ"
  },
  {
   "id": "sathish-gde-7cc7",
@@ -66,9 +82,13 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
+   "photos/event/sathish-gde/1.jpg",
+   "photos/event/sathish-gde/2.jpg",
+   "photos/event/sathish-gde/3.jpg",
+   "photos/event/sathish-gde/4.jpg",
    "photos/d2-sathish-gde.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1b_65ThZwAKbju9PhdCcMzCToJXvK883o"
  },
  {
   "id": "jawaharlalnehru-m-753d",
@@ -79,9 +99,13 @@ window.SPEAKERS = [
   ],
   "topic": "Panel Discussion",
   "photos": [
+   "photos/event/panel-d2/1.jpg",
+   "photos/event/panel-d2/2.jpg",
+   "photos/event/panel-d2/3.jpg",
+   "photos/event/panel-d2/4.jpg",
    "photos/d2-jawaharlalnehru.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1cddJuUzmE0h2Y4Zj_xBMSjWvHXRrst30"
  },
  {
   "id": "stephen-samuel-r-b670",
@@ -92,9 +116,13 @@ window.SPEAKERS = [
   ],
   "topic": "Basics of AI",
   "photos": [
+   "photos/event/stephen-samuel-r/1.jpg",
+   "photos/event/stephen-samuel-r/2.jpg",
+   "photos/event/stephen-samuel-r/3.jpg",
+   "photos/event/stephen-samuel-r/4.jpg",
    "photos/d2-stephen.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1bRW59NBcKDTqCXbSuTk9n5tSNyuQK2ZT"
  },
  {
   "id": "sankara-velu-6cb3",
@@ -105,9 +133,13 @@ window.SPEAKERS = [
   ],
   "topic": "Voice AI Agent",
   "photos": [
+   "photos/event/sankara-velu/1.jpg",
+   "photos/event/sankara-velu/2.jpg",
+   "photos/event/sankara-velu/3.jpg",
+   "photos/event/sankara-velu/4.jpg",
    "photos/d2-sankara-velu.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1aRusArFv3hdGgDkn8FnOfHsSLkhc0z03"
  },
  {
   "id": "manivannan-b995",
@@ -127,13 +159,19 @@ window.SPEAKERS = [
   "name": "Saran Alagarswamy",
   "title": "Director - Auroversity Technologies",
   "days": [
+   1,
    2
   ],
   "topic": "Panel Discussion",
   "photos": [
+   "photos/event/panel-d2/1.jpg",
+   "photos/event/panel-d2/2.jpg",
+   "photos/event/panel-d2/3.jpg",
+   "photos/event/panel-d2/4.jpg",
+   "photos/event/panel-d1/4.jpg",
    "photos/d2-saran-alagarswamy.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1cddJuUzmE0h2Y4Zj_xBMSjWvHXRrst30"
  },
  {
   "id": "sathyaram-sannasi-2be4",
@@ -144,9 +182,13 @@ window.SPEAKERS = [
   ],
   "topic": "Stateless Models, Stateful Systems: Designing Data Layers for Long-Running Agents",
   "photos": [
+   "photos/event/sathyaram-sannasi/1.jpg",
+   "photos/event/sathyaram-sannasi/2.jpg",
+   "photos/event/sathyaram-sannasi/3.jpg",
+   "photos/event/sathyaram-sannasi/4.jpg",
    "photos/d2-sathyaram-sannasi.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1QSMW1EY0hlmlnMmHheir9bW5FSzKqLLA"
  },
  {
   "id": "nandakumar-devadoss-bfa4",
@@ -157,9 +199,13 @@ window.SPEAKERS = [
   ],
   "topic": "Can AI Defend Itself?",
   "photos": [
+   "photos/event/nandakumar-devadoss/1.jpg",
+   "photos/event/nandakumar-devadoss/2.jpg",
+   "photos/event/nandakumar-devadoss/3.jpg",
+   "photos/event/nandakumar-devadoss/4.jpg",
    "photos/d2-nandakumar.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1rbsjSx2H_rVHy2PhEvD_WWP3jdTZ_yhx"
  },
  {
   "id": "mogith-p-n-376f",
@@ -170,9 +216,13 @@ window.SPEAKERS = [
   ],
   "topic": "Building memory brain for enterprise coding agents",
   "photos": [
+   "photos/event/mogith-p-n/1.jpg",
+   "photos/event/mogith-p-n/2.jpg",
+   "photos/event/mogith-p-n/3.jpg",
+   "photos/event/mogith-p-n/4.jpg",
    "photos/d2-mogith-p-n.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1OHTpyDdKDXa6Sc3tAGxHWexN4bXJ9z-e"
  },
  {
   "id": "sakthi-a929",
@@ -183,9 +233,13 @@ window.SPEAKERS = [
   ],
   "topic": "Panel Discussion",
   "photos": [
+   "photos/event/panel-d2/1.jpg",
+   "photos/event/panel-d2/2.jpg",
+   "photos/event/panel-d2/3.jpg",
+   "photos/event/panel-d2/4.jpg",
    "photos/d2-sakthi.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1cddJuUzmE0h2Y4Zj_xBMSjWvHXRrst30"
  },
  {
   "id": "iswarya-vs-ab88",
@@ -196,9 +250,13 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
+   "photos/event/iswarya-vs/1.jpg",
+   "photos/event/iswarya-vs/2.jpg",
+   "photos/event/iswarya-vs/3.jpg",
+   "photos/event/iswarya-vs/4.jpg",
    "photos/d1-iswarya-vs.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1A4-rmq-C7g9XDXJRc5gLdsZ-XbYSQtNz"
  },
  {
   "id": "rethiyayini-murugesan-1ab6",
@@ -209,9 +267,13 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
+   "photos/event/rethiyayini-murugesan/1.jpg",
+   "photos/event/rethiyayini-murugesan/2.jpg",
+   "photos/event/rethiyayini-murugesan/3.jpg",
+   "photos/event/rethiyayini-murugesan/4.jpg",
    "photos/d1-rethiyayini-murugesan.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1PNFbI87T46zXQ6I9O5Aqn2l0H34y_22D"
  },
  {
   "id": "arunachalam-n-bd71",
@@ -222,9 +284,13 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
+   "photos/event/arunachalam-n/1.jpg",
+   "photos/event/arunachalam-n/2.jpg",
+   "photos/event/arunachalam-n/3.jpg",
+   "photos/event/arunachalam-n/4.jpg",
    "photos/d1-arunachalam-n.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1YCZbngy2J8VkMUePKDSt3w_s_hIdaWGR"
  },
  {
   "id": "prashanth-subrahmanyam-3b61",
@@ -235,9 +301,13 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
+   "photos/event/prashanth-subrahmanyam/1.jpg",
+   "photos/event/prashanth-subrahmanyam/2.jpg",
+   "photos/event/prashanth-subrahmanyam/3.jpg",
+   "photos/event/prashanth-subrahmanyam/4.jpg",
    "photos/d1-prashanth-subrahmanyam.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1yNN-SXvMVZr8s4oiwT-4cMzVlzWZrctK"
  },
  {
   "id": "pankaj-parkar-6687",
@@ -248,9 +318,13 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
+   "photos/event/pankaj-parkar/1.jpg",
+   "photos/event/pankaj-parkar/2.jpg",
+   "photos/event/pankaj-parkar/3.jpg",
+   "photos/event/pankaj-parkar/4.jpg",
    "photos/d1-pankaj-parkar.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1gki2mOemKa5sbDGg97GC4b_U73cB1tBj"
  },
  {
   "id": "dhilip-f6e2",
@@ -274,9 +348,13 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
+   "photos/event/gayathri-s-e/1.jpg",
+   "photos/event/gayathri-s-e/2.jpg",
+   "photos/event/gayathri-s-e/3.jpg",
+   "photos/event/gayathri-s-e/4.jpg",
    "photos/d1-gayathri-s-e.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/16-XNUtdJNamDAKkmdY3EaM7Bxm2U5qJG"
  },
  {
   "id": "kameshwari-ka-d3b5",
@@ -287,9 +365,13 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
+   "photos/event/kameshwari-ka/1.jpg",
+   "photos/event/kameshwari-ka/2.jpg",
+   "photos/event/kameshwari-ka/3.jpg",
+   "photos/event/kameshwari-ka/4.jpg",
    "photos/d1-kameshwari-ka.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1_lKFmJM1D9B6EmB7AbTu1rHgSHfU7mA5"
  },
  {
   "id": "sindhu-manivannan-25b5",
@@ -300,8 +382,60 @@ window.SPEAKERS = [
   ],
   "topic": null,
   "photos": [
+   "photos/event/sindhu-manivannan/1.jpg",
+   "photos/event/sindhu-manivannan/2.jpg",
+   "photos/event/sindhu-manivannan/3.jpg",
+   "photos/event/sindhu-manivannan/4.jpg",
    "photos/d1-sindhu-manivannan.jpg"
   ],
-  "album": ""
+  "album": "https://drive.google.com/drive/folders/1l01oq1Kr36StZC-MdNBIpQf1Q3nBuCJM"
+ },
+ {
+  "id": "varun-poladiya-c306",
+  "name": "Varun Poladiya",
+  "title": "",
+  "days": [
+   2
+  ],
+  "topic": null,
+  "photos": [
+   "photos/event/varun-poladiya/1.jpg",
+   "photos/event/varun-poladiya/2.jpg",
+   "photos/event/varun-poladiya/3.jpg",
+   "photos/event/varun-poladiya/4.jpg"
+  ],
+  "album": "https://drive.google.com/drive/folders/1LaB9pu4stsWYc50rcLN0pyeSaLcvYdOt"
+ },
+ {
+  "id": "prasanna-kannan-3508",
+  "name": "Prasanna Kannan",
+  "title": "",
+  "days": [
+   2
+  ],
+  "topic": null,
+  "photos": [
+   "photos/event/prasanna-kannan/1.jpg",
+   "photos/event/prasanna-kannan/2.jpg",
+   "photos/event/prasanna-kannan/3.jpg",
+   "photos/event/prasanna-kannan/4.jpg"
+  ],
+  "album": "https://drive.google.com/drive/folders/1bsrdP2UjzDwtpyBinylXmJB65cvfYRhk"
+ },
+ {
+  "id": "chiranjeevi-fab7",
+  "name": "Chiranjeevi",
+  "title": "",
+  "days": [
+   1
+  ],
+  "topic": "Panel Discussion",
+  "photos": [
+   "photos/event/panel-d1/1.jpg",
+   "photos/event/panel-d1/2.jpg",
+   "photos/event/panel-d1/3.jpg",
+   "photos/event/panel-d1/4.jpg"
+  ],
+  "album": "https://drive.google.com/drive/folders/1Qz6rWH15bnQxzdW1BIHtTlYw-O8Y1e6i"
  }
 ];

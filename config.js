@@ -8,7 +8,7 @@ window.CONFIG = {
   ORG: "GDG Madurai & GDG Cloud Madurai",
   SITE: "https://devfest.hoston.app",
   // Full event album (Google Drive / Photos). Shown as "See the full album".
-  ALBUM_URL: "",
+  ALBUM_URL: "https://drive.google.com/drive/folders/1MLBr7cRp6eb7HG2Cd-YwBbrTazNe4wWD",
   HASHTAGS: ["#DevFestMadurai2026", "#DevFest", "#GDGMadurai", "#GoogleDeveloperGroups"],
   HANDLES: { linkedin: "GDG Madurai", x: "@gdgmadurai", instagram: "@gdgmadurai" },
   DAYS: {

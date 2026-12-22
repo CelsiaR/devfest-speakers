@@ -156,7 +156,7 @@ function SpeakerPage({ s }) {
       </div>
       <div class="btns">
         <button class="btn ghost" onClick=${downloadSel}>⬇ Download selected</button>
-        ${(s.album || C.ALBUM_URL) && html`<a class="btn ghost" href=${s.album || C.ALBUM_URL} target="_blank" rel="noopener" onClick=${() => API.track(s.id, "album")}>🖼 Full event album</a>`}
+        ${(s.album || C.ALBUM_URL) && html`<a class="btn ghost" href=${s.album || C.ALBUM_URL} target="_blank" rel="noopener" onClick=${() => API.track(s.id, "album")}>🖼 All my photos (full quality)</a>`}
       </div>
     </section>
 
