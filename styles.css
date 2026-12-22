@@ -124,3 +124,14 @@ td:first-child .hint{margin-left:44px}
   .spage .stars{gap:10px}
 }
 html,body{min-height:100%}body{min-height:100vh;background-attachment:fixed}
+/* v9: real logo, headshot hero, formal tone */
+.brand img{height:34px;width:auto;display:block}
+.spage .top{margin-bottom:26px}
+.avatar{width:150px;height:150px;padding:5px}
+@media (min-width:640px){.avatar{width:170px;height:170px}}
+.avatar img{object-position:center 30%}
+.spage .hero .lead{font-size:21px;font-weight:600;color:var(--ink);margin:4px auto 8px}
+.spage .hero .topic{font-weight:600;color:var(--blue);font-size:17px;margin-top:10px}
+.spage .meta span{font-family:Outfit,system-ui,sans-serif;font-size:14px}
+.login img{height:40px!important;margin:0 auto}
+.brand img{height:52px}

@@ -18,7 +18,8 @@ window.SPEAKERS = [
    "photos/d1-senthilkumar.jpg",
    "photos/d2-senthil-kumar.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1DatuBNffba09DbolYHdoV1N9zGUjtZU_"
+  "album": "https://drive.google.com/drive/folders/1DatuBNffba09DbolYHdoV1N9zGUjtZU_",
+  "headshot": "photos/heads/senthil-kumar-poster.jpg"
  },
  {
   "id": "usha-ramani-v-0683",
@@ -37,7 +38,8 @@ window.SPEAKERS = [
    "photos/d2-usha-ramani.jpg",
    "photos/d1-usha-ramani-v.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1sTtY03W4jCa9j0S-3q87B4pXCiZr1W40"
+  "album": "https://drive.google.com/drive/folders/1sTtY03W4jCa9j0S-3q87B4pXCiZr1W40",
+  "headshot": "photos/heads/usha-poster.jpg"
  },
  {
   "id": "venket-raj-s-e64f",
@@ -54,7 +56,8 @@ window.SPEAKERS = [
    "photos/event/venket-raj-s/4.jpg",
    "photos/d2-venket-raj-s.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/17-hkChKivpFR6U0qGMWehbNYi63w9fs2"
+  "album": "https://drive.google.com/drive/folders/17-hkChKivpFR6U0qGMWehbNYi63w9fs2",
+  "headshot": "photos/heads/venket-raj-s.jpg"
  },
  {
   "id": "sathish-3d5f",
@@ -71,7 +74,8 @@ window.SPEAKERS = [
    "photos/event/sathish/4.jpg",
    "photos/d2-sathish.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1Sicqi5EvYeM58EvoUT5EoTLxtaAMHAnQ"
+  "album": "https://drive.google.com/drive/folders/1Sicqi5EvYeM58EvoUT5EoTLxtaAMHAnQ",
+  "headshot": "photos/heads/sathish.jpg"
  },
  {
   "id": "sathish-gde-7cc7",
@@ -88,7 +92,8 @@ window.SPEAKERS = [
    "photos/event/sathish-gde/4.jpg",
    "photos/d2-sathish-gde.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1b_65ThZwAKbju9PhdCcMzCToJXvK883o"
+  "album": "https://drive.google.com/drive/folders/1b_65ThZwAKbju9PhdCcMzCToJXvK883o",
+  "headshot": "photos/heads/sathish-gde.jpg"
  },
  {
   "id": "jawaharlalnehru-m-753d",
@@ -105,7 +110,8 @@ window.SPEAKERS = [
    "photos/event/panel-d2/4.jpg",
    "photos/d2-jawaharlalnehru.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1cddJuUzmE0h2Y4Zj_xBMSjWvHXRrst30"
+  "album": "https://drive.google.com/drive/folders/1cddJuUzmE0h2Y4Zj_xBMSjWvHXRrst30",
+  "headshot": "photos/heads/jawaharlalnehru-m.jpg"
  },
  {
   "id": "stephen-samuel-r-b670",
@@ -122,7 +128,8 @@ window.SPEAKERS = [
    "photos/event/stephen-samuel-r/4.jpg",
    "photos/d2-stephen.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1bRW59NBcKDTqCXbSuTk9n5tSNyuQK2ZT"
+  "album": "https://drive.google.com/drive/folders/1bRW59NBcKDTqCXbSuTk9n5tSNyuQK2ZT",
+  "headshot": "photos/heads/stephen-samuel-r.jpg"
  },
  {
   "id": "sankara-velu-6cb3",
@@ -139,7 +146,8 @@ window.SPEAKERS = [
    "photos/event/sankara-velu/4.jpg",
    "photos/d2-sankara-velu.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1aRusArFv3hdGgDkn8FnOfHsSLkhc0z03"
+  "album": "https://drive.google.com/drive/folders/1aRusArFv3hdGgDkn8FnOfHsSLkhc0z03",
+  "headshot": "photos/heads/sankara-velu.jpg"
  },
  {
   "id": "manivannan-b995",
@@ -152,7 +160,8 @@ window.SPEAKERS = [
   "photos": [
    "photos/d2-manivannan.jpg"
   ],
-  "album": ""
+  "album": "",
+  "headshot": "photos/heads/manivannan.jpg"
  },
  {
   "id": "saran-alagarswamy-3b87",
@@ -171,7 +180,8 @@ window.SPEAKERS = [
    "photos/event/panel-d1/4.jpg",
    "photos/d2-saran-alagarswamy.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1cddJuUzmE0h2Y4Zj_xBMSjWvHXRrst30"
+  "album": "https://drive.google.com/drive/folders/1cddJuUzmE0h2Y4Zj_xBMSjWvHXRrst30",
+  "headshot": "photos/heads/saran-alagarswamy.jpg"
  },
  {
   "id": "sathyaram-sannasi-2be4",
@@ -188,7 +198,8 @@ window.SPEAKERS = [
    "photos/event/sathyaram-sannasi/4.jpg",
    "photos/d2-sathyaram-sannasi.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1QSMW1EY0hlmlnMmHheir9bW5FSzKqLLA"
+  "album": "https://drive.google.com/drive/folders/1QSMW1EY0hlmlnMmHheir9bW5FSzKqLLA",
+  "headshot": "photos/heads/sathyaram-sannasi.jpg"
  },
  {
   "id": "nandakumar-devadoss-bfa4",
@@ -205,7 +216,8 @@ window.SPEAKERS = [
    "photos/event/nandakumar-devadoss/4.jpg",
    "photos/d2-nandakumar.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1rbsjSx2H_rVHy2PhEvD_WWP3jdTZ_yhx"
+  "album": "https://drive.google.com/drive/folders/1rbsjSx2H_rVHy2PhEvD_WWP3jdTZ_yhx",
+  "headshot": "photos/heads/nandakumar-devadoss.jpg"
  },
  {
   "id": "mogith-p-n-376f",
@@ -222,7 +234,8 @@ window.SPEAKERS = [
    "photos/event/mogith-p-n/4.jpg",
    "photos/d2-mogith-p-n.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1OHTpyDdKDXa6Sc3tAGxHWexN4bXJ9z-e"
+  "album": "https://drive.google.com/drive/folders/1OHTpyDdKDXa6Sc3tAGxHWexN4bXJ9z-e",
+  "headshot": "photos/heads/mogith-p-n.jpg"
  },
  {
   "id": "sakthi-a929",
@@ -239,7 +252,8 @@ window.SPEAKERS = [
    "photos/event/panel-d2/4.jpg",
    "photos/d2-sakthi.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1cddJuUzmE0h2Y4Zj_xBMSjWvHXRrst30"
+  "album": "https://drive.google.com/drive/folders/1cddJuUzmE0h2Y4Zj_xBMSjWvHXRrst30",
+  "headshot": "photos/heads/sakthi.jpg"
  },
  {
   "id": "iswarya-vs-ab88",
@@ -256,7 +270,8 @@ window.SPEAKERS = [
    "photos/event/iswarya-vs/4.jpg",
    "photos/d1-iswarya-vs.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1A4-rmq-C7g9XDXJRc5gLdsZ-XbYSQtNz"
+  "album": "https://drive.google.com/drive/folders/1A4-rmq-C7g9XDXJRc5gLdsZ-XbYSQtNz",
+  "headshot": "photos/d1-iswarya-vs.jpg"
  },
  {
   "id": "rethiyayini-murugesan-1ab6",
@@ -273,7 +288,8 @@ window.SPEAKERS = [
    "photos/event/rethiyayini-murugesan/4.jpg",
    "photos/d1-rethiyayini-murugesan.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1PNFbI87T46zXQ6I9O5Aqn2l0H34y_22D"
+  "album": "https://drive.google.com/drive/folders/1PNFbI87T46zXQ6I9O5Aqn2l0H34y_22D",
+  "headshot": "photos/d1-rethiyayini-murugesan.jpg"
  },
  {
   "id": "arunachalam-n-bd71",
@@ -290,7 +306,8 @@ window.SPEAKERS = [
    "photos/event/arunachalam-n/4.jpg",
    "photos/d1-arunachalam-n.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1YCZbngy2J8VkMUePKDSt3w_s_hIdaWGR"
+  "album": "https://drive.google.com/drive/folders/1YCZbngy2J8VkMUePKDSt3w_s_hIdaWGR",
+  "headshot": "photos/d1-arunachalam-n.jpg"
  },
  {
   "id": "prashanth-subrahmanyam-3b61",
@@ -307,7 +324,8 @@ window.SPEAKERS = [
    "photos/event/prashanth-subrahmanyam/4.jpg",
    "photos/d1-prashanth-subrahmanyam.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1yNN-SXvMVZr8s4oiwT-4cMzVlzWZrctK"
+  "album": "https://drive.google.com/drive/folders/1yNN-SXvMVZr8s4oiwT-4cMzVlzWZrctK",
+  "headshot": "photos/d1-prashanth-subrahmanyam.jpg"
  },
  {
   "id": "pankaj-parkar-6687",
@@ -324,7 +342,8 @@ window.SPEAKERS = [
    "photos/event/pankaj-parkar/4.jpg",
    "photos/d1-pankaj-parkar.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1gki2mOemKa5sbDGg97GC4b_U73cB1tBj"
+  "album": "https://drive.google.com/drive/folders/1gki2mOemKa5sbDGg97GC4b_U73cB1tBj",
+  "headshot": "photos/d1-pankaj-parkar.jpg"
  },
  {
   "id": "dhilip-f6e2",
@@ -337,7 +356,8 @@ window.SPEAKERS = [
   "photos": [
    "photos/d1-dhilip.jpg"
   ],
-  "album": ""
+  "album": "",
+  "headshot": "photos/d1-dhilip.jpg"
  },
  {
   "id": "gayathri-s-e-39f9",
@@ -354,7 +374,8 @@ window.SPEAKERS = [
    "photos/event/gayathri-s-e/4.jpg",
    "photos/d1-gayathri-s-e.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/16-XNUtdJNamDAKkmdY3EaM7Bxm2U5qJG"
+  "album": "https://drive.google.com/drive/folders/16-XNUtdJNamDAKkmdY3EaM7Bxm2U5qJG",
+  "headshot": "photos/d1-gayathri-s-e.jpg"
  },
  {
   "id": "kameshwari-ka-d3b5",
@@ -371,7 +392,8 @@ window.SPEAKERS = [
    "photos/event/kameshwari-ka/4.jpg",
    "photos/d1-kameshwari-ka.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1_lKFmJM1D9B6EmB7AbTu1rHgSHfU7mA5"
+  "album": "https://drive.google.com/drive/folders/1_lKFmJM1D9B6EmB7AbTu1rHgSHfU7mA5",
+  "headshot": "photos/d1-kameshwari-ka.jpg"
  },
  {
   "id": "sindhu-manivannan-25b5",
@@ -388,7 +410,8 @@ window.SPEAKERS = [
    "photos/event/sindhu-manivannan/4.jpg",
    "photos/d1-sindhu-manivannan.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1l01oq1Kr36StZC-MdNBIpQf1Q3nBuCJM"
+  "album": "https://drive.google.com/drive/folders/1l01oq1Kr36StZC-MdNBIpQf1Q3nBuCJM",
+  "headshot": "photos/d1-sindhu-manivannan.jpg"
  },
  {
   "id": "varun-poladiya-c306",
@@ -404,7 +427,8 @@ window.SPEAKERS = [
    "photos/event/varun-poladiya/3.jpg",
    "photos/event/varun-poladiya/4.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1LaB9pu4stsWYc50rcLN0pyeSaLcvYdOt"
+  "album": "https://drive.google.com/drive/folders/1LaB9pu4stsWYc50rcLN0pyeSaLcvYdOt",
+  "headshot": "photos/event/varun-poladiya/1.jpg"
  },
  {
   "id": "prasanna-kannan-3508",
@@ -420,7 +444,8 @@ window.SPEAKERS = [
    "photos/event/prasanna-kannan/3.jpg",
    "photos/event/prasanna-kannan/4.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1bsrdP2UjzDwtpyBinylXmJB65cvfYRhk"
+  "album": "https://drive.google.com/drive/folders/1bsrdP2UjzDwtpyBinylXmJB65cvfYRhk",
+  "headshot": "photos/event/prasanna-kannan/1.jpg"
  },
  {
   "id": "chiranjeevi-fab7",
@@ -436,6 +461,7 @@ window.SPEAKERS = [
    "photos/event/panel-d1/3.jpg",
    "photos/event/panel-d1/4.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1Qz6rWH15bnQxzdW1BIHtTlYw-O8Y1e6i"
+  "album": "https://drive.google.com/drive/folders/1Qz6rWH15bnQxzdW1BIHtTlYw-O8Y1e6i",
+  "headshot": "photos/event/panel-d1/1.jpg"
  }
 ];

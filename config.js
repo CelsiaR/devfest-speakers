@@ -14,6 +14,10 @@ window.CONFIG = {
   // Full event album (Google Drive / Photos). Shown as "See the full album".
   ALBUM_URL: "https://drive.google.com/drive/folders/1MLBr7cRp6eb7HG2Cd-YwBbrTazNe4wWD",
   HASHTAGS: ["#DevFestMadurai2026", "#DevFest", "#GDGMadurai", "#GoogleDeveloperGroups"],
+  // Official GDG Madurai LinkedIn page (shown in the footer). Leave "" to hide.
+  LINKEDIN_URL: "",
+  // Organisers speakers can tag in their posts
+  ORGANIZERS: ["Senthil Kumar", "Aravindhan", "Kabilan Pandidurai", "Muthukarthikeyan", "Dhilip", "Celsia"],
   HANDLES: { linkedin: "GDG Madurai", x: "@gdgmadurai", instagram: "@gdgmadurai" },
   DAYS: {
     1: { label: "Day 1 · Women's Edition", date: "18 Dec 2026", venue: "Kalaignar Centenary Library, Madurai" },

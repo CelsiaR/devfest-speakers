@@ -10,7 +10,7 @@ const SB = C.SUPABASE_URL && C.SUPABASE_ANON_KEY ? { url: C.SUPABASE_URL.replace
 const DEMO = !SB && !C.API_URL;
 const byId = Object.fromEntries(SPEAKERS.map(s => [s.id, s]));
 const first = n => n.split(" ")[0];
-const GDG_LOGO = "https://devfest.hoston.app/images/GDG_Logo.png";
+const GDG_LOGO = "assets/gdg-madurai-logo.png";
 
 /* ---------------- API (Google Apps Script, or local demo) ---------------- */
 const LS = "dfm2026_demo_rows";
@@ -100,19 +100,21 @@ const tags = () => C.HASHTAGS.join(" ");
 const speakerLink = id => `${location.origin}${location.pathname}#/s/${id}`;
 
 function captions(s) {
-  const t = s.topic && s.topic !== "Panel Discussion" ? ` on "${s.topic}"` : s.topic === "Panel Discussion" ? " on the panel" : "";
+  const panel = s.topic === "Panel Discussion";
+  const t = s.topic && !panel ? ` on "${s.topic}"` : panel ? " as a panelist" : "";
+  const tagLine = "@GDG Madurai @GDG Cloud Madurai";
   return [
-    { k: "Grateful", text: `Had a wonderful time speaking${t} at DevFest Madurai 2026! 🙌\n\nThank you ${C.ORG}, the volunteers, and every attendee for the energy and the great questions. Madurai's developer community is something special.\n\n${tags()}` },
-    { k: "Short & sweet", text: `Madurai, you were amazing! 🌼 Spoke at DevFest Madurai 2026 — grateful to the GDG Madurai community for having me.\n\n${tags()}` },
-    { k: "Learning", text: `Sharing is learning. 🚀 Loved ${t ? `talking${t}` : "sharing my experience"} with the developer community at DevFest Madurai 2026.\n\nBig thanks to ${C.ORG} for an incredibly well-run event. See you next year!\n\n${tags()}` },
-    { k: "தமிழ்", text: `மதுரை DevFest 2026-ல் பேசியது மகிழ்ச்சி! 🙏 அருமையான கேள்விகளுக்கும் உற்சாகத்திற்கும் நன்றி — ${C.ORG}.\n\n${tags()}` }
+    { k: "Grateful", text: `It was a privilege to speak${t} at DevFest Madurai 2026.\n\nThank you ${tagLine} for the warm welcome and a wonderfully organised event. My sincere thanks to the organisers and volunteers, and to every attendee for the thoughtful questions and energy.\n\n${tags()}` },
+    { k: "Short", text: `Madurai was a wonderful host. Glad to have spoken${t} at DevFest Madurai 2026, organised by ${tagLine}.\n\n${tags()}` },
+    { k: "Community", text: `Sharing knowledge is the best way to learn. I truly enjoyed ${t ? `speaking${t}` : "sharing my experience"} with the developer community at DevFest Madurai 2026.\n\nThank you ${tagLine} for having me, and for building such a vibrant community.\n\n${tags()}` },
+    { k: "தமிழ்", text: `மதுரை DevFest 2026-ல் பேசியது மிகுந்த மகிழ்ச்சி. அன்பான வரவேற்புக்கும் சிறப்பான ஏற்பாட்டிற்கும் ${tagLine} குழுவினருக்கு நன்றி.\n\n${tags()}` }
   ];
 }
 
 /* ---------------- Shared UI ---------------- */
 function TopBar({ right }) {
   return html`<div class="top">
-    <a class="brand" href=${C.SITE} target="_blank" rel="noopener"><img src=${GDG_LOGO} alt="" onError=${e => (e.target.style.display = "none")} /><span class="devfest">{ DevFest <b>}</b> Madurai 2026</span></a>
+    <a class="brand" href=${C.SITE} target="_blank" rel="noopener"><img src=${GDG_LOGO} alt="Google Developer Groups Madurai" /></a>
     ${right || html`<span class="tag">SPEAKER KIT</span>`}
   </div>`;
 }
@@ -156,7 +158,7 @@ function SpeakerPage({ s }) {
     } else {
       f.forEach(x => download(x, x.name));
       API.track(s.id, "download", { count: f.length });
-      show("Photos downloaded · caption copied ✓");
+      show("Photos downloaded. Caption copied.");
     }
   }
   function downloadSel() {
@@ -173,11 +175,12 @@ function SpeakerPage({ s }) {
     ${DEMO && html`<div class="banner">Preview mode — responses are saved in this browser only until the backend URL is added.</div>`}
     <${TopBar} />
     <section class="hero">
-      <div class="avatar"><img src=${s.photos[0]} alt=${s.name} /></div>
+      <div class="avatar"><img src=${s.headshot || s.photos[0]} alt=${s.name} /></div>
       <h1>Thank you,<br/><span class="spk">${first(s.name)}!</span></h1>
-      <p>Your session made DevFest Madurai 2026 what it was. We picked your best shots and compressed them so they're quick to post — no Drive, no 12 MB downloads.</p>
-      ${s.topic && html`<p style=${{ color: "var(--ink)", fontWeight: 600 }}>🎤 ${s.topic}</p>`}
-      <div class="meta"><span>📅 18 & 19 December 2026</span><span>📍 Madurai</span></div>
+      <p class="lead">Madurai was so happy to have you.</p>
+      <p>Thank you for sharing your knowledge and time with our community at DevFest Madurai 2026. Here are some of our favourite moments from your session.</p>
+      ${s.topic && html`<p class="topic">${s.topic === "Panel Discussion" ? "Panel Discussion" : `“${s.topic}”`}</p>`}
+      <div class="meta"><span>DevFest Madurai 2026</span><span>18 & 19 December 2026</span></div>
     </section>
 
     <section class="card">
@@ -190,8 +193,8 @@ function SpeakerPage({ s }) {
         </div>`)}
       </div>
       <div class="btns">
-        <button class="btn ghost" onClick=${downloadSel}>⬇ Download selected</button>
-        ${(s.album || C.ALBUM_URL) && html`<a class="btn ghost" href=${s.album || C.ALBUM_URL} target="_blank" rel="noopener" onClick=${() => API.track(s.id, "album")}>🖼 All my photos (full quality)</a>`}
+        <button class="btn ghost" onClick=${downloadSel}>Download selected</button>
+        ${(s.album || C.ALBUM_URL) && html`<a class="btn ghost" href=${s.album || C.ALBUM_URL} target="_blank" rel="noopener" onClick=${() => API.track(s.id, "album")}>View full album</a>`}
       </div>
     </section>
 
@@ -201,26 +204,26 @@ function SpeakerPage({ s }) {
       <${Step} n="3" color="var(--red)" title="Write your post" />
       <div class="chips">${caps.map((c, i) => html`<button key=${c.k} class=${"chip" + (i === capIdx ? " on" : "")} onClick=${() => { setCapIdx(i); setCaption(c.text); }}>${c.k}</button>`)}</div>
       <textarea rows="7" value=${caption} onInput=${e => setCaption(e.target.value)} aria-label="Post caption"></textarea>
-      <div class="hint">Tag us: LinkedIn <b>${C.HANDLES.linkedin}</b> · X/Instagram <b>${C.HANDLES.x}</b></div>
+      <div class="hint">On LinkedIn, type <b>@</b> and select <b>GDG Madurai</b> and <b>GDG Cloud Madurai</b> so the tags link to our pages${C.ORGANIZERS && C.ORGANIZERS.length ? html`. You may also tag our organisers: ${C.ORGANIZERS.join(", ")}` : ""}. On Instagram, tag <b>${C.HANDLES.instagram}</b>.</div>
     </section>
 
     <section class="card">
       <${Step} n="4" color="var(--yellow)" title="Share it" />
       <div class="btns">
-        <button class="btn primary" onClick=${shareNative}>📤 Share ${sel.length || ""} photo${sel.length === 1 ? "" : "s"} + caption</button>
+        <button class="btn primary" onClick=${shareNative}>Share ${sel.length || ""} photo${sel.length === 1 ? "" : "s"} + caption</button>
       </div>
       <div class="btns">
         <button class="btn li" onClick=${() => openOut("linkedin", `https://www.linkedin.com/feed/?shareActive=true&text=${enc(caption)}`)}>LinkedIn</button>
         <button class="btn wa" onClick=${() => openOut("whatsapp", `https://wa.me/?text=${enc(caption)}`)}>WhatsApp</button>
         <button class="btn x" onClick=${() => openOut("x", `https://x.com/intent/post?text=${enc(caption.slice(0, 270))}`)}>X</button>
-        <button class="btn ghost" onClick=${async () => { await copy(caption); API.track(s.id, "copy"); show("Caption copied ✓"); }}>📋 Copy caption</button>
+        <button class="btn ghost" onClick=${async () => { await copy(caption); API.track(s.id, "copy"); show("Caption copied"); }}>Copy caption</button>
       </div>
       <div class="hint">On your phone, <b>Share</b> opens WhatsApp Status, Instagram, LinkedIn and more with your photos attached. The caption is copied too — just paste.</div>
     </section>
 
     <div class="foot">
-      Made with ♥ by ${C.ORG}<br/>
-      <a href=${C.SITE} target="_blank" rel="noopener">devfest.hoston.app</a> · <a href="https://linkedin.com/company/gdgmadurai" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://instagram.com/gdgmadurai" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/gdgmadurai" target="_blank" rel="noopener">X</a>
+      With gratitude from ${C.ORG}<br/>
+      <a href=${C.SITE} target="_blank" rel="noopener">devfest.hoston.app</a> · ${C.LINKEDIN_URL ? html`<a href=${C.LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn</a>` : ""} · <a href="https://instagram.com/gdgmadurai" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/gdgmadurai" target="_blank" rel="noopener">X</a>
     </div>
     ${zoom && html`<div class="lightbox" onClick=${() => setZoom(null)}><img src=${zoom} alt="" /></div>`}
     ${toast}
@@ -241,7 +244,7 @@ function Feedback({ s, show }) {
   const [busy, setBusy] = useState(false);
 
   async function submit() {
-    if (!overall) return show("Tap a star rating first ⭐");
+    if (!overall) return show("Please select a star rating");
     setBusy(true);
     try {
       const v = video ? { name: video.name, mime: video.blob.type || "video/webm" } : null;
@@ -253,7 +256,7 @@ function Feedback({ s, show }) {
   }
 
   if (done) return html`<section class="card done">
-    <div class="big">💛</div><h2>Thank you, ${first(s.name)}!</h2>
+    <h2>Thank you, ${first(s.name)}.</h2>
     <p class="hint" style=${{ fontSize: "15px" }}>Your feedback is with the GDG Madurai team. Hope to see you on stage again.</p>
     <button class="btn ghost" onClick=${() => { lsSet(doneKey, false); setDone(false); }}>Send more feedback</button>
   </section>`;
@@ -270,7 +273,7 @@ function Feedback({ s, show }) {
     <textarea rows="3" placeholder="What did you enjoy? A moment that stood out?" value=${comment} onInput=${e => setComment(e.target.value)}></textarea>
     <div class="q">One thing we could do better <span class="hint">(optional)</span></div>
     <textarea rows="2" placeholder="Be honest — it helps the next DevFest." value=${improve} onInput=${e => setImprove(e.target.value)}></textarea>
-    <div class="q">🎥 Prefer to say it? Record a short video <span class="hint">(optional, up to 60s)</span></div>
+    <div class="q">Prefer to say it? Record a short video <span class="hint">(optional, up to 60s)</span></div>
     <${Recorder} video=${video} setVideo=${setVideo} show=${show} />
     <label class="check"><input type="checkbox" checked=${consent} onChange=${e => setConsent(e.target.checked)} /> GDG Madurai may share my feedback/video as a testimonial on its social channels.</label>
     <div class="btns"><button class="btn primary" disabled=${busy} onClick=${submit}>${busy ? (video ? "Uploading video…" : "Sending…") : "Send feedback"}</button></div>
@@ -318,15 +321,15 @@ function Recorder({ video, setVideo, show }) {
   }
 
   if (video) return html`<div class="rec"><video src=${video.url} controls playsinline></video>
-    <div class="btns" style=${{ marginTop: 0 }}><button class="btn ghost" onClick=${() => setVideo(null)}>↺ Remove / retake</button><span class="hint">${(video.blob.size / 1048576).toFixed(1)} MB</span></div></div>`;
+    <div class="btns" style=${{ marginTop: 0 }}><button class="btn ghost" onClick=${() => setVideo(null)}>Remove / retake</button><span class="hint">${(video.blob.size / 1048576).toFixed(1)} MB</span></div></div>`;
   if (state !== "idle") return html`<div class="rec"><video ref=${liveRef} muted playsinline autoplay></video>
     <div class="btns" style=${{ marginTop: 0 }}>
-      ${state === "live" ? html`<button class="btn" style=${{ background: "var(--red)" }} onClick=${start}>● Start recording</button><button class="btn ghost" onClick=${() => { stopStream(); setState("idle"); }}>Cancel</button>`
+      ${state === "live" ? html`<button class="btn" style=${{ background: "var(--red)" }} onClick=${start}>Start recording</button><button class="btn ghost" onClick=${() => { stopStream(); setState("idle"); }}>Cancel</button>`
         : html`<button class="btn" onClick=${stop}><span class="recdot"></span> Stop · ${secs}s / ${MAX}s</button>`}
     </div></div>`;
   return html`<div class="btns" style=${{ marginTop: 0 }}>
-    ${supported && html`<button class="btn ghost" onClick=${openCam}>🎥 Record now</button>`}
-    <button class="btn ghost" onClick=${() => fileRef.current.click()}>⬆ Upload a video</button>
+    ${supported && html`<button class="btn ghost" onClick=${openCam}>Record now</button>`}
+    <button class="btn ghost" onClick=${() => fileRef.current.click()}>Upload a video</button>
     <input ref=${fileRef} type="file" accept="video/*" hidden onChange=${pick} />
   </div>`;
 }
@@ -378,7 +381,7 @@ function Admin() {
   const videos = fb.filter(f => f.videoUrl || (f.video && f.video.name)).length;
 
   const status = st => st.fb.length ? html`<span class="pill p-ok">Feedback ✓</span>` : st.shares || st.downloads ? html`<span class="pill p-mid">Shared</span>` : st.views ? html`<span class="pill p-mid">Opened</span>` : html`<span class="pill p-no">Not opened</span>`;
-  const msg = s => `Respected Sir/Ma'am,\n\nGreetings from GDG Madurai & GDG Cloud Madurai!\n\nThank you for being a speaker at DevFest Madurai 2026. Your session added great value to our community, and we sincerely appreciate your time and contribution.\n\nWe have selected your best photographs from the event. You may view, download and share them using your personal link below:\n${speakerLink(s.id)}\n\nOn the same page, we kindly request you to share your feedback about your experience as a speaker. It takes less than a minute, and your inputs will help us make our future events even better.\n\nWe would also be grateful if you could share your photos on LinkedIn or Instagram and tag GDG Madurai.\n\nWarm regards,\nTeam GDG Madurai & GDG Cloud Madurai`;
+  const msg = s => `Respected Sir/Ma'am,\n\nGreetings from GDG Madurai & GDG Cloud Madurai!\n\nThank you for being a speaker at DevFest Madurai 2026${s.topic === "Panel Discussion" ? " and for being a part of the panel discussion" : s.topic ? ` and for your insightful session on "${s.topic}"` : ""}. Your session added great value to our community, and we sincerely appreciate your time and contribution.\n\nWe have selected your best photographs from the event. You may view, download and share them using your personal link below:\n${speakerLink(s.id)}\n\nOn the same page, we kindly request you to share your feedback about your experience as a speaker. It takes less than a minute, and your inputs will help us make our future events even better.\n\nWe would also be grateful if you could share your photos on LinkedIn or Instagram and tag GDG Madurai.\n\nWarm regards,\nTeam GDG Madurai & GDG Cloud Madurai`;
   const list = SPEAKERS.filter(s => (s.name + s.title).toLowerCase().includes(q.toLowerCase()));
 
   function exportCsv() {
