@@ -101,24 +101,6 @@ window.SPEAKERS = [
   "headshot": "photos/heads/sathish-gde.jpg"
  },
  {
-  "id": "jawaharlalnehru-m-753d",
-  "name": "Jawaharlalnehru M",
-  "title": "AI/ML Engineer - Gen A Technology",
-  "days": [
-   2
-  ],
-  "topic": "Panel Discussion",
-  "photos": [
-   "photos/event/panel-d2/1.jpg",
-   "photos/event/panel-d2/2.jpg",
-   "photos/event/panel-d2/3.jpg",
-   "photos/event/panel-d2/4.jpg",
-   "photos/d2-jawaharlalnehru.jpg"
-  ],
-  "album": "https://drive.google.com/drive/folders/1cddJuUzmE0h2Y4Zj_xBMSjWvHXRrst30",
-  "headshot": "photos/heads/jawaharlalnehru-m.jpg"
- },
- {
   "id": "stephen-samuel-r-b670",
   "name": "Stephen Samuel R",
   "title": "Senior Engineer",
@@ -174,16 +156,16 @@ window.SPEAKERS = [
   "name": "Saran Alagarswamy",
   "title": "Founder & Managing Director, Auroversity Technologies",
   "days": [
-   1,
    2
   ],
   "topic": "Panel Discussion",
   "photos": [
-   "photos/event/panel-d2/1.jpg",
-   "photos/event/panel-d2/2.jpg",
-   "photos/event/panel-d2/3.jpg",
-   "photos/event/panel-d2/4.jpg",
-   "photos/event/panel-d1/4.jpg",
+   "photos/best/saran-alagarswamy/1.jpg",
+   "photos/best/saran-alagarswamy/2.jpg",
+   "photos/best/saran-alagarswamy/3.jpg",
+   "photos/best/saran-alagarswamy/4.jpg",
+   "photos/best/saran-alagarswamy/5.jpg",
+   "photos/best/saran-alagarswamy/6.jpg",
    "photos/d2-saran-alagarswamy.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1cddJuUzmE0h2Y4Zj_xBMSjWvHXRrst30",
@@ -416,6 +398,7 @@ window.SPEAKERS = [
    "photos/best/sindhu-manivannan/8.jpg",
    "photos/best/sindhu-manivannan/9.jpg",
    "photos/best/sindhu-manivannan/10.jpg",
+   "photos/best/sindhu-manivannan/11.jpg",
    "photos/d1-sindhu-manivannan.jpg"
   ],
   "album": "https://drive.google.com/drive/folders/1l01oq1Kr36StZC-MdNBIpQf1Q3nBuCJM",
@@ -462,16 +445,37 @@ window.SPEAKERS = [
   "name": "Chiranjeevi",
   "title": "",
   "days": [
-   1
+   2
   ],
   "topic": "Panel Discussion",
   "photos": [
-   "photos/event/panel-d1/1.jpg",
-   "photos/event/panel-d1/2.jpg",
-   "photos/event/panel-d1/3.jpg",
-   "photos/event/panel-d1/4.jpg"
+   "photos/best/chiranjeevi/1.jpg",
+   "photos/best/chiranjeevi/2.jpg",
+   "photos/best/chiranjeevi/3.jpg",
+   "photos/best/chiranjeevi/4.jpg",
+   "photos/best/chiranjeevi/5.jpg",
+   "photos/best/chiranjeevi/6.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1Qz6rWH15bnQxzdW1BIHtTlYw-O8Y1e6i",
-  "headshot": "photos/event/panel-d1/1.jpg"
+  "album": "https://drive.google.com/drive/folders/1cddJuUzmE0h2Y4Zj_xBMSjWvHXRrst30",
+  "headshot": "photos/heads/chiranjeevi.jpg"
+ },
+ {
+  "id": "kabilan-pandidurai-4501",
+  "name": "Kabilan Pandidurai",
+  "title": "Founder, UNIK Solutions · Community Lead, GDG Madurai",
+  "days": [
+   2
+  ],
+  "topic": "Panel Discussion",
+  "photos": [
+   "photos/best/kabilan-pandidurai/1.jpg",
+   "photos/best/kabilan-pandidurai/2.jpg",
+   "photos/best/kabilan-pandidurai/3.jpg",
+   "photos/best/kabilan-pandidurai/4.jpg",
+   "photos/best/kabilan-pandidurai/5.jpg",
+   "photos/best/kabilan-pandidurai/6.jpg"
+  ],
+  "album": "https://drive.google.com/drive/folders/1cddJuUzmE0h2Y4Zj_xBMSjWvHXRrst30",
+  "headshot": "photos/heads/kabilan-pandidurai.jpg"
  }
 ];
