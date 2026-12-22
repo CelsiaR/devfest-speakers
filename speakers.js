@@ -425,7 +425,7 @@ window.SPEAKERS = [
  {
   "id": "prasanna-kannan-3508",
   "name": "Prasanna Kannan",
-  "title": "",
+  "title": "SEB, Stockholm",
   "days": [
    2
   ],
@@ -464,18 +464,23 @@ window.SPEAKERS = [
   "name": "Kabilan Pandidurai",
   "title": "Founder, UNIK Solutions · Community Lead, GDG Madurai",
   "days": [
+   1,
    2
   ],
   "topic": "Panel Discussion",
   "photos": [
    "photos/best/kabilan-pandidurai/1.jpg",
    "photos/best/kabilan-pandidurai/2.jpg",
+   "photos/best/kabilan-pandidurai/7.jpg",
    "photos/best/kabilan-pandidurai/3.jpg",
    "photos/best/kabilan-pandidurai/4.jpg",
    "photos/best/kabilan-pandidurai/5.jpg",
+   "photos/best/kabilan-pandidurai/8.jpg",
+   "photos/best/kabilan-pandidurai/9.jpg",
+   "photos/best/kabilan-pandidurai/10.jpg",
    "photos/best/kabilan-pandidurai/6.jpg"
   ],
-  "album": "https://drive.google.com/drive/folders/1cddJuUzmE0h2Y4Zj_xBMSjWvHXRrst30",
+  "album": "https://drive.google.com/drive/folders/1MLBr7cRp6eb7HG2Cd-YwBbrTazNe4wWD",
   "headshot": "photos/heads/kabilan-pandidurai.jpg"
  }
 ];
