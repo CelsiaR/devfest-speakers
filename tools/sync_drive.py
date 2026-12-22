@@ -27,9 +27,11 @@ FOLDER_TO_SLUG = {
 IMG_EXT = (".jpg", ".jpeg", ".png", ".heic", ".webp")
 
 
-def ls(folder_id):
-    out = subprocess.run(["curl", "-sL", "--max-time", "30", f"https://drive.google.com/embeddedfolderview?id={folder_id}"],
-                         capture_output=True, text=True).stdout
+def ls(folder_id, tries=3):
+    for _ in range(tries):  # Drive occasionally returns an empty page; retry before trusting it
+        out = subprocess.run(["curl", "-sL", "--max-time", "30", f"https://drive.google.com/embeddedfolderview?id={folder_id}"],
+                             capture_output=True, text=True).stdout
+        if "flip-entry" in out or "flip-entries" in out: break
     items = []
     for url, title in re.findall(r'<a href="([^"]+)"[^>]*>.*?<div class="flip-entry-title">(.*?)</div>', out, re.S):
         d = re.search(r"/folders/([\w-]+)", url); f = re.search(r"/file/d/([\w-]+)", url)
