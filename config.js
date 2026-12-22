@@ -1,0 +1,18 @@
+// ---- DevFest Madurai 2026 · Speaker Thank-You Platform config ----
+window.CONFIG = {
+  // Paste your Google Apps Script Web App URL here (see README → "Connect the backend").
+  // Leave empty to run in DEMO mode (responses stay in this browser only).
+  API_URL: "",
+
+  EVENT: "DevFest Madurai 2026",
+  ORG: "GDG Madurai & GDG Cloud Madurai",
+  SITE: "https://devfest.hoston.app",
+  // Full event album (Google Drive / Photos). Shown as "See the full album".
+  ALBUM_URL: "",
+  HASHTAGS: ["#DevFestMadurai2026", "#DevFest", "#GDGMadurai", "#GoogleDeveloperGroups"],
+  HANDLES: { linkedin: "GDG Madurai", x: "@gdgmadurai", instagram: "@gdgmadurai" },
+  DAYS: {
+    1: { label: "Day 1 · Women's Edition", date: "18 Dec 2026", venue: "Kalaignar Centenary Library, Madurai" },
+    2: { label: "Day 2 · Main Event", date: "19 Dec 2026", venue: "MADITSSIA Hall, Madurai" }
+  }
+};
