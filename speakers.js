@@ -103,7 +103,7 @@ window.SPEAKERS = [
  {
   "id": "stephen-samuel-r-b670",
   "name": "Stephen Samuel R",
-  "title": "Senior Engineer",
+  "title": "Senior Engineer, Renault Nissan",
   "days": [
    2
   ],
@@ -269,7 +269,7 @@ window.SPEAKERS = [
  {
   "id": "arunachalam-n-bd71",
   "name": "Arunachalam N",
-  "title": "",
+  "title": "Founder, Buiz Lab · Orange Pi Community",
   "days": [
    1
   ],
@@ -362,7 +362,7 @@ window.SPEAKERS = [
  {
   "id": "kameshwari-ka-d3b5",
   "name": "Kameshwari Ka",
-  "title": "",
+  "title": "Founder, The Builder Foundry",
   "days": [
    1
   ],
@@ -381,7 +381,7 @@ window.SPEAKERS = [
  {
   "id": "sindhu-manivannan-25b5",
   "name": "Sindhu Manivannan",
-  "title": "",
+  "title": "Founder, ScriptNext Innovaps",
   "days": [
    1,
    2
@@ -425,7 +425,7 @@ window.SPEAKERS = [
  {
   "id": "prasanna-kannan-3508",
   "name": "Prasanna Kannan",
-  "title": "SEB, Stockholm",
+  "title": "Senior Engineer, SEB",
   "days": [
    2
   ],
@@ -443,7 +443,7 @@ window.SPEAKERS = [
  {
   "id": "chiranjeevi-fab7",
   "name": "Chiranjeevi",
-  "title": "",
+  "title": "Founder, PB Technologies",
   "days": [
    2
   ],
