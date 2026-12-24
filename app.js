@@ -101,7 +101,8 @@ function download(blob, name) {
 }
 const blobToB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(b); });
 const tags = () => C.HASHTAGS.join(" ");
-const speakerLink = id => `${location.origin}${location.pathname}#/s/${id}`;
+const bySlug = Object.fromEntries(SPEAKERS.map(s => [s.slug, s]));
+const speakerLink = id => `${location.origin}/${(byId[id] && byId[id].slug) || id}`;
 
 function captions(s) {
   const panel = s.topic === "Panel Discussion";
@@ -353,8 +354,8 @@ function Recorder({ video, setVideo, show }) {
 function Admin() {
   // Secret admin link: #/admin/<key>. The key is remembered on this device and removed from the address bar.
   const [key, setKey] = useState(() => {
-    const m = location.hash.match(/^#\/admin\/([\w-]{10,})/);
-    if (m) { try { localStorage.setItem("dfm_admin_key", m[1]); } catch {} history.replaceState(null, "", location.pathname + location.search + "#/admin"); return m[1]; }
+    const m = location.hash.match(/^#\/admin\/([\w-]{10,})/) || location.pathname.match(/^\/admin\/([\w-]{10,})/);
+    if (m) { try { localStorage.setItem("dfm_admin_key", m[1]); } catch {} history.replaceState(null, "", "/admin"); return m[1]; }
     try { return localStorage.getItem("dfm_admin_key") || ""; } catch { return ""; }
   });
   const [authed, setAuthed] = useState(false);
@@ -444,7 +445,7 @@ function Admin() {
             <button class="mini" onClick=${async () => { await copy(speakerLink(s.id)); show("Link copied"); }}>🔗 Link</button>
             <button class="mini" onClick=${async () => { await copy(msg(s)); show("Message copied — paste in WhatsApp/email"); }}>💬 Message</button>
             <a class="mini" style=${{ textDecoration: "none", color: "inherit" }} href=${`https://wa.me/?text=${encodeURIComponent(msg(s))}`} target="_blank" rel="noopener">WhatsApp</a>
-            <a class="mini" style=${{ textDecoration: "none", color: "inherit" }} href=${"#/s/" + s.id} target="_blank">Open ↗</a>
+            <a class="mini" style=${{ textDecoration: "none", color: "inherit" }} href=${"/" + s.slug} target="_blank">Open ↗</a>
           </td></tr>`; })}</tbody>
       </table></div>` : html`
       <div class="feed">
@@ -472,11 +473,14 @@ function Landing() {
     <div class="foot"><a href=${C.SITE}>devfest.hoston.app</a></div></div>`;
 }
 function App() {
-  const [hash, setHash] = useState(location.hash);
-  useEffect(() => { const f = () => { setHash(location.hash); window.scrollTo(0, 0); }; addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
-  const m = hash.match(/^#\/s\/([\w-]+)/);
-  if (m) return byId[m[1]] ? html`<${SpeakerPage} s=${byId[m[1]]} key=${m[1]} />` : html`<${Landing} />`;
-  if (hash.startsWith("#/admin")) return html`<${Admin} />`;
+  // Routes: /<slug> (speaker), /admin or /admin/<key> (dashboard). Old #/s/<id> and #/admin links still work.
+  const [loc, setLoc] = useState(location.pathname + location.hash);
+  useEffect(() => { const f = () => { setLoc(location.pathname + location.hash); window.scrollTo(0, 0); }; addEventListener("hashchange", f); addEventListener("popstate", f); return () => { removeEventListener("hashchange", f); removeEventListener("popstate", f); }; }, []);
+  const hash = location.hash, path = decodeURIComponent(location.pathname).replace(/\/+$/, "").toLowerCase();
+  const old = hash.match(/^#\/s\/([\w-]+)/);
+  const s = old ? byId[old[1]] : bySlug[path.slice(1)];
+  if (s) return html`<${SpeakerPage} s=${s} key=${s.id} />`;
+  if (hash.startsWith("#/admin") || path === "/admin" || path.startsWith("/admin/")) return html`<${Admin} />`;
   return html`<${Landing} />`;
 }
 ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
