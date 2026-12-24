@@ -351,7 +351,12 @@ function Recorder({ video, setVideo, show }) {
 
 /* ---------------- Admin dashboard ---------------- */
 function Admin() {
-  const [key, setKey] = useState(() => { try { return sessionStorage.getItem("dfm_key") || ""; } catch { return ""; } });
+  // Secret admin link: #/admin/<key>. The key is remembered on this device and removed from the address bar.
+  const [key, setKey] = useState(() => {
+    const m = location.hash.match(/^#\/admin\/([\w-]{10,})/);
+    if (m) { try { localStorage.setItem("dfm_admin_key", m[1]); } catch {} history.replaceState(null, "", location.pathname + location.search + "#/admin"); return m[1]; }
+    try { return localStorage.getItem("dfm_admin_key") || ""; } catch { return ""; }
+  });
   const [authed, setAuthed] = useState(false);
   const [data, setData] = useState(null);
   const [err, setErr] = useState("");
@@ -363,14 +368,16 @@ function Admin() {
     setErr("");
     try {
       const r = await API.list(k);
-      if (!r.ok) throw new Error(r.error || "Wrong passcode");
-      setData(r); setAuthed(true); try { sessionStorage.setItem("dfm_key", k); } catch {}
+      if (!r.ok) throw new Error(r.error || "This admin link is not valid");
+      setData(r); setAuthed(true);
     } catch (e) { setErr(e.message || "Couldn't load"); setAuthed(false); }
   }, []);
-  useEffect(() => { document.title = "Admin · DevFest Madurai Speaker Kit"; load(""); }, []);
+  useEffect(() => { document.title = "Admin · DevFest Madurai Speaker Kit"; if (key) load(key); }, []);
   useEffect(() => { if (!authed) return; const t = setInterval(() => load(key), 30000); return () => clearInterval(t); }, [authed, key]);
 
-  if (!authed) return html`<div class="wrap"><div class="login card"><img src=${GDG_LOGO} style=${{ height: "34px" }} alt="" /><h2>Organizer dashboard</h2><p class="hint">${err ? "Couldn't load: " + err : "Loading…"}</p>${err && html`<div class="btns" style=${{ justifyContent: "center" }}><button class="btn primary" onClick=${() => load("")}>Try again</button></div>`}</div></div>`;
+  if (!authed) return html`<div class="wrap"><div class="login card"><img src=${GDG_LOGO} style=${{ height: "34px" }} alt="" /><h2>Organizer dashboard</h2>
+    <p class="hint">${!key ? "Please open the dashboard using the private admin link shared with the organising team." : err ? err + ". Please use the latest admin link from the organising team." : "Loading…"}</p>
+    ${key && err && html`<div class="btns" style=${{ justifyContent: "center" }}><button class="btn primary" onClick=${() => load(key)}>Try again</button></div>`}</div></div>`;
 
   const fb = data.feedback || [], ev = data.events || [];
   const stats = Object.fromEntries(SPEAKERS.map(s => [s.id, { views: 0, shares: 0, downloads: 0, first: null, channels: new Set(), fb: [] }]));
